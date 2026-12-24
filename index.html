@@ -1,0 +1,2629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой дом — моя крепость</title>
+  <meta
+    name="description"
+    content="Почему домашнее насилие продолжается за пределами отношений, почему пострадавшим бывает трудно уйти и достаточно ли в Казахстане механизмов, чтобы защитить их после обращения за помощью."
+  >
+
+  <!-- Шрифты с поддержкой кириллицы: газетная антиква + строгий гротеск -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Единая таблица стилей проекта -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== ПОСТОЯННАЯ ВЕРХНЯЯ НАВИГАЦИЯ ==================== -->
+  <header class="topbar" id="globalTopbar">
+    <a href="#top" class="topbar__brand" aria-label="Вернуться в начало лонгрида">
+      <span class="topbar__title">Мой дом — моя крепость</span><span class="topbar__qmark" id="topbarQmark" aria-hidden="true">?</span>
+    </a>
+
+    <div class="topbar__actions">
+      <span class="topbar__chapter-indicator" id="topbarChapter" aria-live="polite"></span>
+      <button
+        type="button"
+        class="toc-trigger"
+        id="tocOpenBtn"
+        aria-expanded="false"
+        aria-controls="tocPanel"
+      >
+        <span class="toc-trigger__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Содержание</span>
+      </button>
+    </div>
+
+    <!-- Индикатор прогресса чтения по нижнему краю шапки -->
+    <div class="topbar__progress" id="readingProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Затемнение фона при открытой плашке содержания -->
+  <div class="toc-backdrop" id="tocBackdrop" aria-hidden="true"></div>
+
+  <!-- Выдвижная плашка с содержанием (доступна в любом месте лонгрида) -->
+  <nav class="toc-panel" id="tocPanel" aria-label="Содержание лонгрида" aria-hidden="true">
+    <div class="toc-panel__header">
+      <span class="toc-panel__title">Содержание</span>
+      <button type="button" class="toc-close" id="tocCloseBtn" aria-label="Закрыть содержание">&times;</button>
+    </div>
+
+    <ol class="toc-list">
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-1">
+          <span class="toc-list__num">01</span>
+          <span class="toc-list__text">Мой дом — моя крепость</span>
+        </a>
+      </li>
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-2">
+          <span class="toc-list__num">02</span>
+          <span class="toc-list__text">Насилие — это не только побои</span>
+        </a>
+      </li>
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-3">
+          <span class="toc-list__num">03</span>
+          <span class="toc-list__text">Почему человек остаётся?</span>
+        </a>
+      </li>
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-4">
+          <span class="toc-list__num">04</span>
+          <span class="toc-list__text">Когда обращение за помощью не возвращает доверие?</span>
+        </a>
+      </li>
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-5">
+          <span class="toc-list__num">05</span>
+          <span class="toc-list__text">Дети тоже оказываются внутри насилия</span>
+        </a>
+      </li>
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-6">
+          <span class="toc-list__num">06</span>
+          <span class="toc-list__text">Что происходит после приговора?</span>
+        </a>
+      </li>
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-7">
+          <span class="toc-list__num">07</span>
+          <span class="toc-list__text">Закон есть. Как он работает на практике?</span>
+        </a>
+      </li>
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-8">
+          <span class="toc-list__num">08</span>
+          <span class="toc-list__text">Почему одной системы наказаний недостаточно?</span>
+        </a>
+      </li>
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-9">
+          <span class="toc-list__num">09</span>
+          <span class="toc-list__text">Если насилие происходит рядом: где искать помощь?</span>
+        </a>
+      </li>
+      <li class="toc-list__item">
+        <a class="toc-list__link" href="#chapter-10">
+          <span class="toc-list__num">10</span>
+          <span class="toc-list__text">Так становится ли дом крепостью?</span>
+        </a>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- ==================== БЛОК 1: ОБЛОЖКА ЛОНГРИДА (HERO) ==================== -->
+  <header class="hero" id="top">
+    <div class="hero__media">
+      <img
+        src="images/images (11).png"
+        alt="Мой дом — моя крепость"
+        class="hero__img"
+      >
+      <div class="hero__overlay" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero__content">
+      <span class="hero__eyebrow">Спецпроект</span>
+      <h1 class="hero__title">Мой дом — моя крепость</h1>
+      <p class="hero__lead">
+        Почему домашнее насилие продолжается за пределами отношений, почему пострадавшим бывает трудно уйти и достаточно ли в Казахстане механизмов, чтобы защитить их после обращения за помощью.
+      </p>
+      <a href="#chapter-1" class="hero__scroll">
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+        <span>Читать материал</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЕ СОДЕРЖАНИЕ ЛОНГРИДА (БЛОКИ 2–11) ==================== -->
+  <main id="longread-body">
+
+    <!-- ==================== БЛОК 2: ГЛАВА 1 («МОЙ ДОМ — МОЯ КРЕПОСТЬ») ==================== -->
+    <section
+      class="ch1-section"
+      id="chapter-1"
+      data-chapter-label="01 · Мой дом — моя крепость"
+      aria-labelledby="ch1-title"
+    >
+      <div class="ch1-container">
+
+        <!-- Шапка главы -->
+        <header class="ch1-head ch1-reveal">
+          <div class="ch1-meta">
+            <span class="ch1-kicker">Глава 01</span>
+            <span class="ch1-num">01</span>
+          </div>
+          <h2 class="ch1-title" id="ch1-title">Мой дом — моя крепость</h2>
+        </header>
+
+        <!-- Первая часть текста + многослойная параллакс-сцена с цветным фото героини -->
+        <div class="ch1-grid">
+          <div class="ch1-prose ch1-reveal">
+            <p class="ch1-lead-para">
+              «Почему она не ушла?» — один из первых вопросов, который возникает, когда становится известно о домашнем насилии. Его задают в комментариях, обсуждают знакомые, иногда произносят даже близкие люди. Кажется, что выход очевиден: собрать вещи, обратиться в полицию, начать новую жизнь.
+            </p>
+
+            <blockquote class="ch1-pullquote">
+              «Но за этим вопросом остаётся другой: что именно мешает человеку уйти — и что ждёт его после того, как решение всё-таки принято?»
+            </blockquote>
+
+            <p>
+              Но за этим вопросом остаётся другой: что именно мешает человеку уйти? Страх ответной агрессии, финансовая зависимость, дети, отсутствие жилья, давление родственников или надежда, что партнёр изменится? И что ждёт его после того, как решение всё-таки принято?
+            </p>
+          </div>
+
+          <!-- Многослойная композиция (4 слоя с параллаксом при прокрутке) -->
+          <figure class="ch1-stage" id="ch1PhotoStage">
+            <div class="ch1-layer-grid" data-parallax="-0.08" aria-hidden="true"></div>
+            <div class="ch1-layer-watermark" data-parallax="0.12" aria-hidden="true">01</div>
+
+            <div class="ch1-layer-photo" data-parallax="0.03">
+              <div class="ch1-photo-curtain" aria-hidden="true"></div>
+              <img
+                src="images/c2cfaa55336ff9665c298143f6004a4d.jpg"
+                alt="Анар Боранбаева"
+                loading="lazy"
+              >
+            </div>
+
+            <figcaption class="ch1-layer-caption" data-parallax="-0.06">
+              <span class="ch1-layer-caption__tag">История героини</span>
+              <p class="ch1-layer-caption__text">
+                Анар Боранбаева обращалась в полицию, защищала детей и прошла через суды — но даже после приговора её семье пришлось начинать борьбу заново.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Интерактив: сравнение двух слоёв («Взгляд со стороны» vs «Реальность внутри») -->
+        <div class="ch1-interactive ch1-reveal" data-doubt-trigger>
+          <div class="ch1-interactive__head">
+            <div>
+              <div class="ch1-interactive__label">Интерактивный разбор · Слой за слоем</div>
+              <h3 class="ch1-interactive__heading">Что скрыто за вопросом «Почему она не ушла?»</h3>
+            </div>
+            <div class="ch1-mode-btns" role="group" aria-label="Быстрое переключение слоёв">
+              <button type="button" class="ch1-mode-btn" data-preset="96">Взгляд со стороны</button>
+              <button type="button" class="ch1-mode-btn is-active" data-preset="4">Что внутри</button>
+            </div>
+          </div>
+
+          <div class="ch1-compare" id="ch1Compare" style="--split: 26%;">
+            <!-- Нижний слой: реальные барьеры -->
+            <div class="ch1-compare-layer ch1-compare-layer--under">
+              <span class="ch1-compare-tag">Нижний слой · Реальность пострадавших</span>
+              <div class="ch1-compare-big">Шесть причин, почему уйти бывает крайне сложно</div>
+              <div class="ch1-barriers">
+                <div class="ch1-barrier">
+                  <span class="ch1-barrier__idx">01</span>
+                  <span class="ch1-barrier__name">Страх ответной агрессии</span>
+                </div>
+                <div class="ch1-barrier">
+                  <span class="ch1-barrier__idx">02</span>
+                  <span class="ch1-barrier__name">Финансовая зависимость</span>
+                </div>
+                <div class="ch1-barrier">
+                  <span class="ch1-barrier__idx">03</span>
+                  <span class="ch1-barrier__name">Ответственность за детей</span>
+                </div>
+                <div class="ch1-barrier">
+                  <span class="ch1-barrier__idx">04</span>
+                  <span class="ch1-barrier__name">Отсутствие собственного жилья</span>
+                </div>
+                <div class="ch1-barrier">
+                  <span class="ch1-barrier__idx">05</span>
+                  <span class="ch1-barrier__name">Давление со стороны родственников</span>
+                </div>
+                <div class="ch1-barrier">
+                  <span class="ch1-barrier__idx">06</span>
+                  <span class="ch1-barrier__name">Надежда, что партнёр изменится</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Верхний слой: расхожий стереотип -->
+            <div class="ch1-compare-layer ch1-compare-layer--over" aria-hidden="true">
+              <span class="ch1-compare-tag">Верхний слой · Расхожее мнение</span>
+              <div class="ch1-compare-big">«Собрать вещи, обратиться в полицию, начать новую жизнь»</div>
+              <p class="ch1-compare-sub">
+                Со стороны выход кажется простым и очевидным. Потяните разделитель влево, чтобы увидеть, с чем человек сталкивается на самом деле.
+              </p>
+            </div>
+
+            <!-- Вертикальная шторка -->
+            <div class="ch1-divider" aria-hidden="true">
+              <div class="ch1-handle">‹ ›</div>
+            </div>
+
+            <!-- Ползунок управления -->
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="26"
+              class="ch1-range"
+              id="ch1CompareRange"
+              aria-label="Сдвинуть шторку между верхним и нижним слоем"
+            >
+          </div>
+
+          <div class="ch1-interactive__hint">
+            <span>← Потяните разделитель влево, чтобы полностью открыть реальные барьеры</span>
+            <span>Сдвиньте вправо, чтобы вернуть внешний взгляд →</span>
+          </div>
+        </div>
+
+        <!-- Продолжение текста главы -->
+        <div class="ch1-outro ch1-reveal">
+          <p>
+            История Анар Боранбаевой показывает, что домашнее насилие не заканчивается в тот момент, когда человек покидает опасные отношения. Она обращалась в полицию, пыталась защитить себя и детей, прошла через судебные разбирательства. Но после приговора перед её семьёй возникли новые трудности — с жильём, документами, деньгами и восстановлением привычной жизни.
+          </p>
+          <p>
+            Её история — не исключение, которое можно объяснить только личными обстоятельствами. Через неё видны вопросы, с которыми сталкиваются и другие пострадавшие: почему насилие часто остаётся незаметным, почему обращение за помощью не всегда приводит к безопасности и кто должен поддерживать человека после того, как непосредственная угроза миновала.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК 3: ГЛАВА 2 («НАСИЛИЕ — ЭТО НЕ ТОЛЬКО ПОБОИ») ==================== -->
+    <section
+      class="chapter chapter--dark ch2-section"
+      id="chapter-2"
+      data-chapter-label="02 · Насилие — это не только побои"
+      aria-labelledby="ch2-title"
+    >
+      <div class="chapter__container">
+
+        <!-- Шапка главы -->
+        <header class="chapter__head" data-reveal>
+          <div class="chapter__meta">
+            <span class="chapter__kicker">Глава 02</span>
+            <span class="chapter__num">02</span>
+          </div>
+          <h2 class="chapter__title" id="ch2-title">Насилие — это не только побои</h2>
+        </header>
+
+        <!-- Первая часть: многослойное изображение слева + вводный текст справа -->
+        <div class="ch2-intro-grid">
+          <figure class="layer-stage ch2-stage" data-parallax-stage data-reveal>
+            <div class="layer-stage__grid" data-parallax="-0.07" aria-hidden="true"></div>
+            <div class="layer-stage__watermark" data-parallax="0.11" aria-hidden="true">02</div>
+
+            <div class="layer-stage__media" data-parallax="0.03">
+              <div class="layer-stage__curtain" aria-hidden="true"></div>
+              <img
+                src="images/images (4).png"
+                alt="Насилие — это не только побои"
+                class="layer-stage__img"
+                loading="lazy"
+              >
+            </div>
+
+            <figcaption class="layer-stage__caption" data-parallax="-0.05">
+              <span class="layer-stage__tag">Невидимые следы</span>
+              <p class="layer-stage__text">
+                Насилие часто начинается задолго до первого удара и продолжается, когда на теле нет видимых травм.
+              </p>
+            </figcaption>
+          </figure>
+
+          <div class="chapter__prose" data-reveal>
+            <p class="chapter__lead-para">
+              Когда говорят о домашнем насилии, чаще всего представляют физическую агрессию: удары, травмы, избиения. Но насилие может начинаться задолго до первого удара и продолжаться даже тогда, когда на теле не остаётся видимых следов.
+            </p>
+
+            <p>
+              Постоянные унижения, угрозы, запугивание, контроль переписок и передвижений, запрет общаться с близкими — формы психологического насилия. Экономическое насилие проявляется, когда один партнёр лишает другого доступа к деньгам, запрещает работать, забирает заработок или намеренно создаёт финансовую зависимость. Сексуальное насилие — это принуждение к действиям сексуального характера без согласия, в том числе внутри брака или постоянных отношений.
+            </p>
+
+            <p>
+              Эти формы могут сочетаться. Человек, который контролирует деньги партнёра, одновременно может ограничивать его общение, угрожать и применять физическую силу. В результате пострадавший постепенно теряет возможность самостоятельно принимать решения и распоряжаться собственной жизнью.
+            </p>
+          </div>
+        </div>
+
+        <!-- Интерактивный блок: «Слои насилия» (3D-стек слоёв + режим пересечения) -->
+        <div class="ch2-layers-widget" data-layers-widget data-reveal>
+          <div class="ch2-layers-widget__head">
+            <div>
+              <span class="ch2-layers-widget__kicker">Интерактивная схема · 4 уровня</span>
+              <h3 class="ch2-layers-widget__title">Из чего складывается домашнее насилие</h3>
+            </div>
+            <button
+              type="button"
+              class="ch2-combine-btn"
+              data-combine-toggle
+              aria-pressed="false"
+            >
+              Показать пересечение форм
+            </button>
+          </div>
+
+          <div class="ch2-layers-widget__body">
+            <!-- Левая часть: интерактивная стопка слоёв -->
+            <div class="ch2-stack" role="tablist" aria-label="Формы домашнего насилия">
+              <button
+                type="button"
+                class="ch2-stack__layer is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="ch2-panel-physical"
+                id="ch2-tab-physical"
+                data-layer-tab="physical"
+                data-depth="1"
+              >
+                <span class="ch2-stack__badge">Слой 01 · Видимый</span>
+                <span class="ch2-stack__name">Физическое насилие</span>
+              </button>
+
+              <button
+                type="button"
+                class="ch2-stack__layer"
+                role="tab"
+                aria-selected="false"
+                aria-controls="ch2-panel-psychological"
+                id="ch2-tab-psychological"
+                data-layer-tab="psychological"
+                data-depth="2"
+              >
+                <span class="ch2-stack__badge">Слой 02 · Скрытый</span>
+                <span class="ch2-stack__name">Психологическое насилие</span>
+              </button>
+
+              <button
+                type="button"
+                class="ch2-stack__layer"
+                role="tab"
+                aria-selected="false"
+                aria-controls="ch2-panel-economic"
+                id="ch2-tab-economic"
+                data-layer-tab="economic"
+                data-depth="3"
+              >
+                <span class="ch2-stack__badge">Слой 03 · Скрытый</span>
+                <span class="ch2-stack__name">Экономическое насилие</span>
+              </button>
+
+              <button
+                type="button"
+                class="ch2-stack__layer"
+                role="tab"
+                aria-selected="false"
+                aria-controls="ch2-panel-sexual"
+                id="ch2-tab-sexual"
+                data-layer-tab="sexual"
+                data-depth="4"
+              >
+                <span class="ch2-stack__badge">Слой 04 · Скрытый</span>
+                <span class="ch2-stack__name">Сексуальное насилие</span>
+              </button>
+            </div>
+
+            <!-- Правая часть: карточка описания выбранного слоя -->
+            <div class="ch2-panels">
+              <div
+                class="ch2-panel is-active"
+                role="tabpanel"
+                id="ch2-panel-physical"
+                aria-labelledby="ch2-tab-physical"
+                data-layer-panel="physical"
+              >
+                <span class="ch2-panel__tag">То, что чаще всего замечают со стороны</span>
+                <h4 class="ch2-panel__heading">Физическая агрессия</h4>
+                <p class="ch2-panel__desc">
+                  Удары, травмы, избиения. Разговор о домашнем насилии чаще всего сводят именно к этому уровню, оставляя остальные формы вне общественного внимания.
+                </p>
+                <ul class="ch2-panel__tags">
+                  <li>Удары</li>
+                  <li>Травмы</li>
+                  <li>Избиения</li>
+                </ul>
+              </div>
+
+              <div
+                class="ch2-panel"
+                role="tabpanel"
+                id="ch2-panel-psychological"
+                aria-labelledby="ch2-tab-psychological"
+                data-layer-panel="psychological"
+                hidden
+              >
+                <span class="ch2-panel__tag">Без видимых следов на теле</span>
+                <h4 class="ch2-panel__heading">Психологическое давление и контроль</h4>
+                <p class="ch2-panel__desc">
+                  Постоянные унижения, угрозы и запугивание, тотальный контроль переписок и передвижений, запрет на общение с близкими.
+                </p>
+                <ul class="ch2-panel__tags">
+                  <li>Угрозы и унижения</li>
+                  <li>Контроль переписок</li>
+                  <li>Изоляция от близких</li>
+                </ul>
+              </div>
+
+              <div
+                class="ch2-panel"
+                role="tabpanel"
+                id="ch2-panel-economic"
+                aria-labelledby="ch2-tab-economic"
+                data-layer-panel="economic"
+                hidden
+              >
+                <span class="ch2-panel__tag">Лишение самостоятельности</span>
+                <h4 class="ch2-panel__heading">Экономическая зависимость</h4>
+                <p class="ch2-panel__desc">
+                  Лишение доступа к деньгам, запрет работать, изъятие заработка или намеренное создание условий, в которых человек зависит от партнёра материально.
+                </p>
+                <ul class="ch2-panel__tags">
+                  <li>Запрет на работу</li>
+                  <li>Контроль денег</li>
+                  <li>Изъятие заработка</li>
+                </ul>
+              </div>
+
+              <div
+                class="ch2-panel"
+                role="tabpanel"
+                id="ch2-panel-sexual"
+                aria-labelledby="ch2-tab-sexual"
+                data-layer-panel="sexual"
+                hidden
+              >
+                <span class="ch2-panel__tag">Нарушение личных границ</span>
+                <h4 class="ch2-panel__heading">Сексуализированное насилие</h4>
+                <p class="ch2-panel__desc">
+                  Принуждение к действиям сексуального характера без согласия — в том числе внутри официального брака или постоянных отношений.
+                </p>
+                <ul class="ch2-panel__tags">
+                  <li>Принуждение</li>
+                  <li>Отсутствие согласия</li>
+                  <li>Внутри брака и отношений</li>
+                </ul>
+              </div>
+
+              <!-- Состояние при включённом режиме пересечения всех форм -->
+              <div class="ch2-panel ch2-panel--combined" data-layer-combined hidden>
+                <span class="ch2-panel__tag">Все 4 слоя одновременно</span>
+                <h4 class="ch2-panel__heading">Замкнутый контур контроля</h4>
+                <p class="ch2-panel__desc">
+                  Когда партнёр контролирует деньги, одновременно ограничивает общение, угрожает и применяет физическую силу, пострадавший постепенно утрачивает возможность самостоятельно принимать решения и распоряжаться собственной жизнью.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Продолжение главы: интервью Анар + позиция ВОЗ -->
+        <div class="ch2-narrow chapter__prose" data-reveal>
+          <p>
+            В интервью Youth.kz Анар Боранбаева обращала внимание именно на то, что за пределами общественного внимания остаются психологическое, экономическое и сексуализированное насилие. По её словам, разговор о домашнем насилии часто сводят к физическим травмам, хотя вред может быть менее заметным, но не менее разрушительным.
+          </p>
+
+          <aside class="ch2-note" aria-label="Позиция Всемирной организации здравоохранения">
+            <span class="ch2-note__label">Позиция ВОЗ</span>
+            <p class="ch2-note__text">
+              Всемирная организация здравоохранения рассматривает насилие со стороны партнёра как проблему, которая затрагивает физическое и психическое здоровье, сексуальное и репродуктивное благополучие. Его последствия могут сохраняться долго после прекращения отношений. Поэтому вопрос не ограничивается тем, были ли зафиксированы побои или обращался ли человек к врачу.
+            </p>
+          </aside>
+
+          <p>
+            Есть и ещё одна причина, по которой домашнее насилие трудно распознать со стороны: оно происходит в отношениях, где окружающие привыкли видеть «семейные трудности». Ссоры, ревность, контроль и унижения могут восприниматься как личные особенности пары. Иногда вмешательство считают недопустимым, потому что «это их семейное дело».
+          </p>
+        </div>
+
+        <!-- Финальный акцентный тезис главы -->
+        <blockquote class="ch2-statement" data-doubt-trigger data-reveal>
+          <p>
+            Но близкие отношения не дают одному человеку права распоряжаться другим. Семейный статус не отменяет права на безопасность.
+          </p>
+        </blockquote>
+
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК 4: ГЛАВА 3 («ПОЧЕМУ ЧЕЛОВЕК ОСТАЁТСЯ?») ==================== -->
+    <section
+      class="chapter chapter--light ch3-section"
+      id="chapter-3"
+      data-chapter-label="03 · Почему человек остаётся?"
+      aria-labelledby="ch3-title"
+    >
+
+      <!-- Tilda-сцена: заглавная фотография постепенно разворачивается во весь экран, затем уступает место тексту -->
+      <div class="tilda-scene" data-tilda-scene>
+        <div class="tilda-scene__sticky">
+          <div class="tilda-scene__media-layer" data-tilda-media>
+            <img
+              src="images/images (9).png"
+              alt="Почему человек остаётся?"
+              class="tilda-scene__img"
+              loading="lazy"
+            >
+            <div class="tilda-scene__scrim" aria-hidden="true"></div>
+          </div>
+
+          <header class="tilda-scene__header-layer" data-tilda-header>
+            <span class="tilda-scene__kicker">Глава 03</span>
+            <h2 class="tilda-scene__title" id="ch3-title">Почему человек остаётся?</h2>
+          </header>
+
+          <div class="tilda-scene__lead-layer" data-tilda-lead>
+            <p class="tilda-scene__lead-text">
+              В истории Анар отношения, которые сначала казались возможностью создать семью, со временем стали опасными. В публикации Qaz365 говорится, что в 2013 году она вступила в гражданский брак. У женщины уже было двое детей от первого брака; позднее в семье родились ещё пятеро.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Основной контент главы -->
+      <div class="chapter__container">
+
+        <!-- Хронология цветных фотографий Анар (без фильтров) -->
+        <div class="heroine-gallery ch3-gallery" data-reveal>
+          <div class="heroine-gallery__head">
+            <span class="heroine-gallery__kicker">Личный архив героини</span>
+            <p class="heroine-gallery__sub">Жизнь Анар до того, как отношения превратились в угрозу</p>
+          </div>
+
+          <div class="heroine-gallery__grid heroine-gallery__grid--three">
+            <figure class="heroine-card">
+              <div class="heroine-card__frame">
+                <img
+                  src="images/anara-v-18-let.jpg"
+                  alt="Анар Боранбаева в 18 лет"
+                  class="heroine-card__img"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption class="heroine-card__caption">
+                <span class="heroine-card__year">18 лет</span>
+                <span class="heroine-card__desc">Анар в юности</span>
+              </figcaption>
+            </figure>
+
+            <figure class="heroine-card">
+              <div class="heroine-card__frame">
+                <img
+                  src="images/vo-vremya-pervogo-braka.jpg"
+                  alt="Анар во время первого брака"
+                  class="heroine-card__img"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption class="heroine-card__caption">
+                <span class="heroine-card__year">Первый брак</span>
+                <span class="heroine-card__desc">До 2013 года у Анар уже было двое детей</span>
+              </figcaption>
+            </figure>
+
+            <figure class="heroine-card">
+              <div class="heroine-card__frame">
+                <img
+                  src="images/anara-do-sozhitelstva-s-grazhdanskim-muzhem.jpg"
+                  alt="Анар до начала гражданского брака"
+                  class="heroine-card__img"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption class="heroine-card__caption">
+                <span class="heroine-card__year">До 2013 года</span>
+                <span class="heroine-card__desc">Перед началом совместной жизни с гражданским мужем</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Эпизод о систематическом насилии (включает выезд «?» в шапке) -->
+        <div class="chapter__narrow chapter__prose" data-doubt-trigger data-reveal>
+          <p>
+            По словам Боранбаевой, партнёр начал систематически применять к ней насилие. В интервью и публикациях она рассказывала о тяжёлых травмах, включая сломанные рёбра, ожоги и сотрясения мозга. Она также говорила, что боялась общественного осуждения и долго не решалась открыто рассказывать о происходящем.
+          </p>
+
+          <p>
+            Со стороны может показаться, что при таких обстоятельствах решение об уходе должно быть простым. Но оно требует ответа на множество практических вопросов: где жить, на что содержать детей, как защитить себя от преследования, куда обращаться, если близкие не поддерживают, и что делать, если после ухода агрессор продолжит угрожать?
+          </p>
+        </div>
+
+        <!-- Интерактивный блок: «Два уровня удержания» -->
+        <div class="ch3-widget" data-ch3-widget data-doubt-trigger data-reveal>
+          <div class="ch3-widget__head">
+            <div>
+              <span class="ch3-widget__kicker">Интерактивная схема · Почему не работает совет «просто уйти»</span>
+              <h3 class="ch3-widget__title">Что удерживает человека внутри опасных отношений</h3>
+            </div>
+
+            <div class="ch3-tabs" role="tablist" aria-label="Причины, по которым сложно уйти">
+              <button
+                type="button"
+                class="ch3-tabs__btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="ch3-tab-panel-psych"
+                id="ch3-tab-psych"
+                data-ch3-tab="psych"
+              >
+                Психологические причины
+              </button>
+              <button
+                type="button"
+                class="ch3-tabs__btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="ch3-tab-panel-practical"
+                id="ch3-tab-practical"
+                data-ch3-tab="practical"
+              >
+                Практические препятствия
+              </button>
+            </div>
+          </div>
+
+          <!-- Вкладка 1: Психология и цикл повторения -->
+          <div
+            class="ch3-panel is-active"
+            role="tabpanel"
+            id="ch3-tab-panel-psych"
+            aria-labelledby="ch3-tab-psych"
+            data-ch3-panel="psych"
+          >
+            <div class="ch3-factors">
+              <span class="ch3-factor">Страх</span>
+              <span class="ch3-factor">Чувство вины</span>
+              <span class="ch3-factor">Стыд</span>
+              <span class="ch3-factor">Эмоциональная привязанность</span>
+              <span class="ch3-factor">Жалость к партнёру</span>
+              <span class="ch3-factor">Надежда на изменения</span>
+            </div>
+
+            <div class="ch3-cycle" data-cycle-widget>
+              <div class="ch3-cycle__label">Как работает замкнутый цикл (нажмите на этап):</div>
+              <div class="ch3-cycle__steps">
+                <button type="button" class="ch3-cycle__step is-active" data-cycle-step="1">
+                  <span class="ch3-cycle__num">01</span>
+                  <span class="ch3-cycle__name">Эпизод насилия</span>
+                </button>
+                <button type="button" class="ch3-cycle__step" data-cycle-step="2">
+                  <span class="ch3-cycle__num">02</span>
+                  <span class="ch3-cycle__name">Извинения и обещания</span>
+                </button>
+                <button type="button" class="ch3-cycle__step" data-cycle-step="3">
+                  <span class="ch3-cycle__num">03</span>
+                  <span class="ch3-cycle__name">Временное затишье</span>
+                </button>
+                <button type="button" class="ch3-cycle__step" data-cycle-step="4">
+                  <span class="ch3-cycle__num">04</span>
+                  <span class="ch3-cycle__name">Надежда и возврат</span>
+                </button>
+              </div>
+              <p class="ch3-cycle__detail" data-cycle-output>
+                После эпизода насилия агрессор может просить прощения, обещать исправиться и временно менять поведение — это поддерживает ожидание, что отношения ещё можно вернуть к прежнему состоянию.
+              </p>
+            </div>
+          </div>
+
+          <!-- Вкладка 2: Практические барьеры -->
+          <div
+            class="ch3-panel"
+            role="tabpanel"
+            id="ch3-tab-panel-practical"
+            aria-labelledby="ch3-tab-practical"
+            data-ch3-panel="practical"
+            hidden
+          >
+            <div class="ch3-practical-grid">
+              <div class="ch3-practical-card">
+                <span class="ch3-practical-card__num">01</span>
+                <h4 class="ch3-practical-card__title">Финансовая зависимость</h4>
+                <p class="ch3-practical-card__text">Нет собственных денег, стабильной работы или возможности самостоятельно содержать детей.</p>
+              </div>
+              <div class="ch3-practical-card">
+                <span class="ch3-practical-card__num">02</span>
+                <h4 class="ch3-practical-card__title">Отсутствие безопасного жилья</h4>
+                <p class="ch3-practical-card__text">Некуда переехать вместе с детьми и нет уверенности, что новое место останется недоступным для агрессора.</p>
+              </div>
+              <div class="ch3-practical-card">
+                <span class="ch3-practical-card__num">03</span>
+                <h4 class="ch3-practical-card__title">Риск в момент расставания</h4>
+                <p class="ch3-practical-card__text">По оценке ВОЗ, именно период ухода может быть наиболее опасным из-за страха мести и угроз преследования.</p>
+              </div>
+              <div class="ch3-practical-card">
+                <span class="ch3-practical-card__num">04</span>
+                <h4 class="ch3-practical-card__title">Отсутствие поддержки и стигма</h4>
+                <p class="ch3-practical-card__text">Страх потерять поддержку семьи и столкнуться с общественным осуждением вместо помощи.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Продолжение текста главы -->
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            Психологические причины тоже имеют значение. Клинический психолог Надежда Фадеева в интервью Metro объясняла, что пострадавшего могут удерживать страх, чувство вины, стыд, эмоциональная привязанность, жалость к партнёру и надежда на изменения. После эпизода насилия агрессор может просить прощения, обещать исправиться, временно менять поведение. Это способно поддерживать ожидание, что отношения ещё можно вернуть к прежнему состоянию.
+          </p>
+
+          <p>
+            Однако объяснять решение остаться только психологией неправильно. У человека может не быть собственных денег, работы, безопасного жилья или возможности забрать детей. Он может зависеть от партнёра материально, опасаться потерять поддержку семьи или столкнуться с угрозами в случае расставания.
+          </p>
+
+          <p>
+            Всемирная организация здравоохранения также указывает на практические препятствия: страх мести, финансовую зависимость, заботу о детях, отсутствие поддержки и стигматизацию. Период расставания может быть особенно опасным, поэтому совет «просто уйти» не заменяет планирования безопасности и доступной помощи.
+          </p>
+        </div>
+
+        <!-- Финальный акцент главы -->
+        <blockquote class="chapter__statement" data-reveal>
+          <p>
+            Нет единого типа человека, который становится жертвой домашнего насилия. Оно не выбирает только людей с определённым образованием, характером или материальным положением. Ответственность за насилие лежит на том, кто его совершает, а не на том, кто не смог сразу прекратить отношения.
+          </p>
+        </blockquote>
+
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК 5: ГЛАВА 4 («КОГДА ОБРАЩЕНИЕ ЗА ПОМОЩЬЮ НЕ ВОЗВРАЩАЕТ ДОВЕРИЕ?») ==================== -->
+    <section
+      class="chapter chapter--dark ch4-section"
+      id="chapter-4"
+      data-chapter-label="04 · Когда обращение не возвращает доверие"
+      aria-labelledby="ch4-title"
+    >
+
+      <!-- Tilda-сцена: заглавная фотография разворачивается во весь экран, затем уступает место тексту -->
+      <div class="tilda-scene" data-tilda-scene>
+        <div class="tilda-scene__sticky">
+          <div class="tilda-scene__media-layer" data-tilda-media>
+            <img
+              src="images/2e648771e3fd437aa4e9ddee19c62e2f.png"
+              alt="Когда обращение за помощью не возвращает доверие?"
+              class="tilda-scene__img"
+              loading="lazy"
+            >
+            <div class="tilda-scene__scrim" aria-hidden="true"></div>
+          </div>
+
+          <header class="tilda-scene__header-layer" data-tilda-header>
+            <span class="tilda-scene__kicker">Глава 04</span>
+            <h2 class="tilda-scene__title" id="ch4-title">Когда обращение за помощью не возвращает доверие?</h2>
+          </header>
+
+          <div class="tilda-scene__lead-layer" data-tilda-lead>
+            <p class="tilda-scene__lead-text">
+              Один из самых сложных этапов для пострадавшего — решиться рассказать о насилии и обратиться за защитой. Но само обращение ещё не означает, что опасность исчезла.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Основной контент главы -->
+      <div class="chapter__container">
+
+        <!-- Первая часть: опыт обращений в 2013–2014 годах и прямая цитата -->
+        <div class="chapter__narrow chapter__prose" data-doubt-trigger data-reveal>
+          <p>
+            В интервью Youth.kz Анар вспоминала, что в 2013–2014 годах неоднократно вызывала полицию из-за домашнего насилия. По её словам, после приезда сотрудников ситуация не менялась, а она оставалась рядом с человеком, который применял к ней насилие. Этот опыт повлиял на её отношение к правоохранительным органам.
+          </p>
+
+          <blockquote class="ch4-quote">
+            <p class="ch4-quote__text">
+              «Именно тогда я потеряла доверие и перестала верить, что мне могут помочь»
+            </p>
+            <footer class="ch4-quote__author">— Анар Боранбаева, в интервью Youth.kz</footer>
+          </blockquote>
+
+          <p>
+            Позднее её опыт оказался другим. Рассказывая о деле дочери, Анар отдельно отмечала профессионализм сотрудников, которые работали с ребёнком. Она вспоминала, что следователь общался с четырёхлетней девочкой спокойно, используя игровой подход, чтобы не усиливать её страх.
+          </p>
+        </div>
+
+        <!-- Интерактивный блок: «Два опыта внутри одной системы» -->
+        <div class="ch4-contrast" data-ch4-contrast data-doubt-trigger data-reveal>
+          <div class="ch4-contrast__head">
+            <div>
+              <span class="ch4-contrast__kicker">Интерактивный контраст · Роль конкретных специалистов</span>
+              <h3 class="ch4-contrast__title">Два сценария одного обращения за защитой</h3>
+            </div>
+
+            <div class="ch4-switch" role="tablist" aria-label="Сравнение двух опытов взаимодействия с системой">
+              <button
+                type="button"
+                class="ch4-switch__btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="ch4-case-broken"
+                id="ch4-tab-broken"
+                data-contrast-tab="broken"
+              >
+                2013–2014 · Потеря доверия
+              </button>
+              <button
+                type="button"
+                class="ch4-switch__btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="ch4-case-care"
+                id="ch4-tab-care"
+                data-contrast-tab="care"
+              >
+                Дело дочери · Бережный подход
+              </button>
+            </div>
+          </div>
+
+          <div class="ch4-contrast__stage">
+            <!-- Карточка 1: безрезультатные вызовы -->
+            <div
+              class="ch4-case is-active"
+              role="tabpanel"
+              id="ch4-case-broken"
+              aria-labelledby="ch4-tab-broken"
+              data-contrast-panel="broken"
+            >
+              <div class="ch4-case__grid">
+                <div class="ch4-case__step">
+                  <span class="ch4-case__step-num">01</span>
+                  <h4 class="ch4-case__step-title">Обращение</h4>
+                  <p class="ch4-case__step-text">Анар неоднократно вызывала полицию из-за домашнего насилия.</p>
+                </div>
+                <div class="ch4-case__step">
+                  <span class="ch4-case__step-num">02</span>
+                  <h4 class="ch4-case__step-title">Реакция</h4>
+                  <p class="ch4-case__step-text">После приезда сотрудников ситуация фактически не менялась.</p>
+                </div>
+                <div class="ch4-case__step ch4-case__step--accent">
+                  <span class="ch4-case__step-num">03</span>
+                  <h4 class="ch4-case__step-title">Последствие</h4>
+                  <p class="ch4-case__step-text">Женщина оставалась рядом с агрессором и перестала верить, что ей могут помочь.</p>
+                </div>
+              </div>
+              <div class="ch4-meter">
+                <div class="ch4-meter__meta">
+                  <span>Уровень ощущения безопасности</span>
+                  <strong>Минимальный</strong>
+                </div>
+                <div class="ch4-meter__track">
+                  <div class="ch4-meter__fill" data-meter-width="14"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Карточка 2: профессиональная работа с ребёнком -->
+            <div
+              class="ch4-case"
+              role="tabpanel"
+              id="ch4-case-care"
+              aria-labelledby="ch4-tab-care"
+              data-contrast-panel="care"
+              hidden
+            >
+              <div class="ch4-case__grid">
+                <div class="ch4-case__step">
+                  <span class="ch4-case__step-num">01</span>
+                  <h4 class="ch4-case__step-title">Обращение</h4>
+                  <p class="ch4-case__step-text">Расследование дела, затронувшего четырёхлетнюю дочь.</p>
+                </div>
+                <div class="ch4-case__step">
+                  <span class="ch4-case__step-num">02</span>
+                  <h4 class="ch4-case__step-title">Реакция</h4>
+                  <p class="ch4-case__step-text">Следователь общался с ребёнком спокойно и использовал игровой подход.</p>
+                </div>
+                <div class="ch4-case__step ch4-case__step--accent">
+                  <span class="ch4-case__step-num">03</span>
+                  <h4 class="ch4-case__step-title">Последствие</h4>
+                  <p class="ch4-case__step-text">Снижение страха у ребёнка и реальный пример того, как профессионализм меняет ситуацию.</p>
+                </div>
+              </div>
+              <div class="ch4-meter">
+                <div class="ch4-meter__meta">
+                  <span>Бережность процедуры</span>
+                  <strong>Учтены возраст и состояние ребёнка</strong>
+                </div>
+                <div class="ch4-meter__track">
+                  <div class="ch4-meter__fill" data-meter-width="92"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Продолжение текста главы -->
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            В этом контрасте нет противоречия. Он показывает, насколько многое зависит от конкретных специалистов и того, как они взаимодействуют с пострадавшими. Для человека, который уже сталкивался с безрезультатными обращениями, формального обещания помочь недостаточно. Доверие появляется, когда действия действительно обеспечивают безопасность.
+          </p>
+
+          <p>
+            В том же интервью Боранбаева подчёркивала, что нельзя говорить о проблеме как о провале абсолютно всех сотрудников полиции или судебной системы. Она считает, что трудности могут возникать на разных этапах — от первого обращения до судебного разбирательства. Важны профессиональная подготовка, своевременная реакция и отношение к человеку, который пришёл за защитой.
+          </p>
+        </div>
+
+        <!-- Интерактивная цепочка этапов -->
+        <div class="ch4-pipeline" data-ch4-pipeline data-reveal>
+          <div class="ch4-pipeline__head">
+            <span class="ch4-pipeline__kicker">От первого обращения до суда</span>
+            <p class="ch4-pipeline__hint">Выберите этап, чтобы увидеть, что формирует доверие пострадавшего</p>
+          </div>
+
+          <div class="ch4-pipeline__nodes" role="tablist" aria-label="Этапы взаимодействия с правоохранительной системой">
+            <button type="button" class="ch4-node is-active" role="tab" aria-selected="true" data-pipe-step="0">
+              <span class="ch4-node__num">01</span>
+              <span class="ch4-node__label">Первое обращение</span>
+            </button>
+            <button type="button" class="ch4-node" role="tab" aria-selected="false" data-pipe-step="1">
+              <span class="ch4-node__num">02</span>
+              <span class="ch4-node__label">Работа с ребёнком</span>
+            </button>
+            <button type="button" class="ch4-node" role="tab" aria-selected="false" data-pipe-step="2">
+              <span class="ch4-node__num">03</span>
+              <span class="ch4-node__label">Следствие и суд</span>
+            </button>
+          </div>
+
+          <div class="ch4-pipeline__card" data-pipe-output aria-live="polite">
+            <h4 class="ch4-pipeline__card-title">Своевременная реакция и реальная защита</h4>
+            <p class="ch4-pipeline__card-text">
+              Формального обещания помочь недостаточно, особенно если человек уже сталкивался с безрезультатными вызовами. Важно, чтобы первые действия обеспечивали фактическую безопасность.
+            </p>
+          </div>
+        </div>
+
+        <!-- Заключительный абзац главы -->
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            Особенно бережного подхода требуют дети. Повторные допросы, давление, недоверие взрослых и необходимость снова и снова рассказывать о пережитом могут усиливать травматизацию. Поэтому работа с ребёнком должна учитывать его возраст и психологическое состояние.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК 6: ГЛАВА 5 («ДЕТИ ТОЖЕ ОКАЗЫВАЮТСЯ ВНУТРИ НАСИЛИЯ») ==================== -->
+    <section
+      class="chapter chapter--light ch5-section"
+      id="chapter-5"
+      data-chapter-label="05 · Дети тоже оказываются внутри насилия"
+      aria-labelledby="ch5-title"
+    >
+
+      <!-- Tilda-сцена -->
+      <div class="tilda-scene" data-tilda-scene>
+        <div class="tilda-scene__sticky">
+          <div class="tilda-scene__media-layer" data-tilda-media>
+            <img
+              src="images/1797117510-1048-large.png"
+              alt="Дети тоже оказываются внутри насилия"
+              class="tilda-scene__img"
+              loading="lazy"
+            >
+            <div class="tilda-scene__scrim" aria-hidden="true"></div>
+          </div>
+
+          <header class="tilda-scene__header-layer" data-tilda-header>
+            <span class="tilda-scene__kicker">Глава 05</span>
+            <h2 class="tilda-scene__title" id="ch5-title">Дети тоже оказываются внутри насилия</h2>
+          </header>
+
+          <div class="tilda-scene__lead-layer" data-tilda-lead>
+            <p class="tilda-scene__lead-text">
+              Домашнее насилие редко затрагивает только двух взрослых. Даже если ребёнка не бьют, он может слышать угрозы, видеть последствия избиений, пытаться вмешаться или жить в постоянном ожидании очередного конфликта.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Основной контент главы -->
+      <div class="chapter__container">
+
+        <!-- Абзац о состоянии ребёнка + визуальная карта последствий -->
+        <div class="ch5-impact-grid" data-doubt-trigger data-reveal>
+          <div class="chapter__prose">
+            <p class="chapter__lead-para">
+              Для ребёнка дом в такой ситуации перестаёт быть предсказуемым местом. Он может испытывать страх, тревогу, чувство вины, трудности с учёбой и общением. Иногда дети пытаются защищать одного из родителей, скрывать происходящее или брать на себя ответственность за то, что взрослые не могут контролировать.
+            </p>
+          </div>
+
+          <aside class="ch5-impact-card" aria-label="Как насилие в семье отражается на ребёнке">
+            <div class="ch5-impact-card__header">Когда дом перестаёт быть безопасным</div>
+            <div class="ch5-impact-card__sub">Что может переживать ребёнок, даже если удары направлены не на него</div>
+            <ul class="ch5-impact-list">
+              <li class="ch5-impact-list__item">
+                <span class="ch5-impact-list__num">01</span>
+                <span class="ch5-impact-list__text">Постоянный страх, тревога и ожидание нового конфликта</span>
+              </li>
+              <li class="ch5-impact-list__item">
+                <span class="ch5-impact-list__num">02</span>
+                <span class="ch5-impact-list__text">Чувство вины и попытка взять на себя ответственность взрослых</span>
+              </li>
+              <li class="ch5-impact-list__item">
+                <span class="ch5-impact-list__num">03</span>
+                <span class="ch5-impact-list__text">Трудности с учёбой, общением и стремление скрывать происходящее</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Эпизод из истории Анар + цветная фотография с детьми и схематичная справка -->
+        <div class="ch5-story-grid" data-doubt-trigger data-reveal>
+          <figure class="heroine-feature ch5-photo">
+            <div class="heroine-feature__frame">
+              <img
+                src="images/anara-s-detmi-licza-detej-nado-blyurit.jpg"
+                alt="Анар Боранбаева с детьми"
+                class="heroine-feature__img"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="heroine-feature__caption">
+              <span class="heroine-feature__tag">Личный архив героини</span>
+              <span class="heroine-feature__text">После огласки дела и травли Анар пришлось увезти детей из Алматы в Астану.</span>
+            </figcaption>
+          </figure>
+
+          <div class="ch5-story-body">
+            <div class="chapter__prose">
+              <p>
+                В истории Анар насилие коснулось и её дочери. Qaz365 сообщало, что в 2020 году бывший партнёр Боранбаевой был осуждён на 20 лет по делу, связанному с сексуальным преступлением в отношении их четырёхлетней дочери. После огласки семья столкнулась с травлей. По данным издания, чтобы защитить детей от давления, Анар была вынуждена переехать из Алматы в Астану.
+              </p>
+
+              <p>
+                В интервью Youth.kz она говорила, что после публичного рассказа о пережитом столкнулась с оскорблениями и обвинениями. По её словам, дети тоже подвергались буллингу.
+              </p>
+            </div>
+
+            <!-- Схематичная сводка по фактам эпизода -->
+            <div class="stat-box ch5-factbox" data-stat-box>
+              <div class="stat-box__header">Хроника последствий огласки в истории семьи</div>
+              <div class="stat-box__source">Источники: Qaz365, Youth.kz</div>
+
+              <div class="ch5-fact-grid">
+                <div class="ch5-fact-cell">
+                  <span class="ch5-fact-cell__val">2020</span>
+                  <span class="ch5-fact-cell__label">год приговора бывшему партнёру</span>
+                </div>
+                <div class="ch5-fact-cell">
+                  <span class="ch5-fact-cell__val">20 лет</span>
+                  <span class="ch5-fact-cell__label">срок лишения свободы по делу 4-летней дочери</span>
+                </div>
+                <div class="ch5-fact-cell">
+                  <span class="ch5-fact-cell__val">Алматы → Астана</span>
+                  <span class="ch5-fact-cell__label">вынужденный переезд из-за давления и буллинга</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            Так пострадавшая семья сталкивается сразу с несколькими проблемами. Сначала необходимо остановить насилие и обеспечить безопасность. Затем — помочь детям справиться с пережитым. Но вместо поддержки семья может получить осуждение, слухи и травлю.
+          </p>
+        </div>
+
+        <!-- Интерактивный блок со слоями: «Как работают обвинительные стереотипы» -->
+        <div class="ch5-stigma" data-stigma-widget data-reveal>
+          <div class="ch5-stigma__head">
+            <div>
+              <span class="ch5-stigma__kicker">Интерактивный разбор · Нажмите на карточку, чтобы снять верхний слой</span>
+              <h3 class="ch5-stigma__title">Как обвинение перекладывает ответственность</h3>
+            </div>
+            <button type="button" class="ch5-stigma__all-btn" data-stigma-toggle-all aria-pressed="false">
+              Раскрыть все слои
+            </button>
+          </div>
+
+          <div class="ch5-stigma__grid">
+            <button type="button" class="ch5-stigma-card" data-stigma-card aria-pressed="false">
+              <span class="ch5-stigma-card__layer ch5-stigma-card__layer--front">
+                <span class="ch5-stigma-card__badge">Стереотип 01</span>
+                <span class="ch5-stigma-card__phrase">«Сама виновата»</span>
+                <span class="ch5-stigma-card__hint">Нажмите, чтобы увидеть эффект →</span>
+              </span>
+              <span class="ch5-stigma-card__layer ch5-stigma-card__layer--back">
+                <span class="ch5-stigma-card__badge">Что происходит на самом деле</span>
+                <span class="ch5-stigma-card__meaning">Ответственность за преступление смещается с агрессора на человека, который пострадал от насилия.</span>
+              </span>
+            </button>
+
+            <button type="button" class="ch5-stigma-card" data-stigma-card aria-pressed="false">
+              <span class="ch5-stigma-card__layer ch5-stigma-card__layer--front">
+                <span class="ch5-stigma-card__badge">Стереотип 02</span>
+                <span class="ch5-stigma-card__phrase">«Сама выбрала»</span>
+                <span class="ch5-stigma-card__hint">Нажмите, чтобы увидеть эффект →</span>
+              </span>
+              <span class="ch5-stigma-card__layer ch5-stigma-card__layer--back">
+                <span class="ch5-stigma-card__badge">Что происходит на самом деле</span>
+                <span class="ch5-stigma-card__meaning">Игнорируется, что насилие часто развивается постепенно, а вместо помощи семья получает осуждение и слухи.</span>
+              </span>
+            </button>
+
+            <button type="button" class="ch5-stigma-card" data-stigma-card aria-pressed="false">
+              <span class="ch5-stigma-card__layer ch5-stigma-card__layer--front">
+                <span class="ch5-stigma-card__badge">Стереотип 03</span>
+                <span class="ch5-stigma-card__phrase">«Должна была уйти раньше»</span>
+                <span class="ch5-stigma-card__hint">Нажмите, чтобы увидеть эффект →</span>
+              </span>
+              <span class="ch5-stigma-card__layer ch5-stigma-card__layer--back">
+                <span class="ch5-stigma-card__badge">Что происходит на самом деле</span>
+                <span class="ch5-stigma-card__meaning">Другие пострадавшие видят реакцию общества и решают молчать о собственной ситуации из страха травли.</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Продолжение и финал главы -->
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            Один из распространённых стереотипов, о котором говорила Боранбаева, — обвинение женщины в том, что она «сама виновата», «сама выбрала» или «должна была уйти раньше». Подобные высказывания перекладывают ответственность с агрессора на пострадавшую. Они также дают другим людям сигнал: если рассказать о насилии, можно столкнуться не с помощью, а с осуждением.
+          </p>
+        </div>
+
+        <blockquote class="chapter__statement" data-reveal>
+          <p>
+            Это влияет не только на тех, кто уже пережил насилие. Человек, который видит, как общество реагирует на чужую историю, может решить молчать о собственной.
+          </p>
+        </blockquote>
+
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК 7: ГЛАВА 6 («ЧТО ПРОИСХОДИТ ПОСЛЕ ПРИГОВОРА?») ==================== -->
+    <section
+      class="chapter chapter--dark ch6-section"
+      id="chapter-6"
+      data-chapter-label="06 · Что происходит после приговора?"
+      aria-labelledby="ch6-title"
+    >
+
+      <!-- Tilda-сцена -->
+      <div class="tilda-scene" data-tilda-scene>
+        <div class="tilda-scene__sticky">
+          <div class="tilda-scene__media-layer" data-tilda-media>
+            <img
+              src="images/lady-justice.png"
+              alt="Что происходит после приговора?"
+              class="tilda-scene__img"
+              loading="lazy"
+            >
+            <div class="tilda-scene__scrim" aria-hidden="true"></div>
+          </div>
+
+          <header class="tilda-scene__header-layer" data-tilda-header>
+            <span class="tilda-scene__kicker">Глава 06</span>
+            <h2 class="tilda-scene__title" id="ch6-title">Что происходит после приговора?</h2>
+          </header>
+
+          <div class="tilda-scene__lead-layer" data-tilda-lead>
+            <p class="tilda-scene__lead-text">
+              В общественном представлении судебный приговор часто становится финальной точкой истории: виновный наказан, значит, справедливость восстановлена. Но для пострадавшей семьи это может быть лишь завершением одного этапа.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Основной контент главы -->
+      <div class="chapter__container">
+
+        <!-- Переезд в Астану, проблемы регистрации и аренды + цветное фото героини -->
+        <div class="ch6-story-grid" data-doubt-trigger data-reveal>
+          <div class="chapter__prose">
+            <p class="chapter__lead-para">
+              После переезда в Астану Анар и её дети столкнулись с проблемами жилья и финансовой устойчивости. В публикации Qaz365 рассказывалось, что из-за отсутствия постоянной регистрации Боранбаева не могла прикрепиться к поликлинике, официально трудоустроиться и встать в очередь на жильё. Постоянные переезды, по её словам, были связаны с угрозами и давлением со стороны родственников бывшего партнёра.
+            </p>
+
+            <p>
+              В материале также говорилось, что семья испытывала серьёзные финансовые трудности. Анар рассказывала, что старший сын брался за работу, чтобы помогать содержать семью, а владельцы арендного жилья иногда отказывались сдавать квартиры, узнав, что у неё семеро детей.
+            </p>
+
+            <p>
+              В ноябре 2026 года издание «Мінбер» вновь обратилось к истории Боранбаевой в материале о помощи женщинам, пережившим насилие. В публикации рассказывалось, что угрозы и вынужденные переезды продолжались: родственники бывшего партнёра, по словам Анар, преследовали семью, повреждали имущество, а дом, предоставленный благотворительным фондом, сгорел. Впоследствии семья переехала в Астану при поддержке фонда «Не молчи».
+            </p>
+          </div>
+
+          <figure class="heroine-feature ch6-photo">
+            <div class="heroine-feature__frame">
+              <img
+                src="images/photo_359929.jpeg.png"
+                alt="Анар Боранбаева"
+                class="heroine-feature__img"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="heroine-feature__caption">
+              <span class="heroine-feature__tag">После приговора</span>
+              <span class="heroine-feature__text">Даже спустя годы после суда семье Анар пришлось сталкиваться с преследованием, вынужденными переездами и поиском жилья.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Схематичная статистика бюджета семьи -->
+        <div class="stat-wrap ch6-budget" data-doubt-trigger data-reveal>
+          <div class="stat-box" data-stat-bars id="ch6-budget-stats">
+            <div class="stat-box__header">Бюджет семьи Анар: социальная помощь и стоимость аренды</div>
+            <div class="stat-box__source">Источник: издание «Мінбер», ноябрь 2026 года</div>
+
+            <div class="stat-item">
+              <div class="stat-item__top">
+                <span class="stat-item__name">Социальная помощь государства</span>
+                <span class="stat-item__val">205 000 ₸</span>
+              </div>
+              <div class="stat-item__track">
+                <div class="stat-item__fill" data-w="100"></div>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-item__top">
+                <span class="stat-item__name">Расходы на аренду жилья (около 98% пособия)</span>
+                <span class="stat-item__val">≈ 200 000 ₸</span>
+              </div>
+              <div class="stat-item__track">
+                <div class="stat-item__fill stat-item__fill--g2" data-w="98"></div>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-item__top">
+                <span class="stat-item__name">Остаток на продукты, лечение и нужды семьи с семью детьми</span>
+                <span class="stat-item__val">≈ 5 000 ₸</span>
+              </div>
+              <div class="stat-item__track">
+                <div class="stat-item__fill stat-item__fill--g4" data-w="2.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Продолжение текста -->
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            По данным того же материала, Анар получает социальную помощь в размере 205 тысяч тенге, однако около 200 тысяч уходит на аренду жилья. В публикации также сообщалось о тяжёлом заболевании, диагностированном у женщины, и необходимости лечения. Эти обстоятельства показывают, насколько хрупким может оставаться положение семьи даже спустя годы после прекращения отношений с агрессором.
+          </p>
+
+          <p>
+            История Боранбаевой здесь важна не только как рассказ о личных трудностях. Она показывает, как последствия домашнего насилия пересекаются с другими проблемами: доступом к жилью, регистрацией, трудоустройством, медицинской помощью и поддержкой многодетных семей.
+          </p>
+        </div>
+
+        <!-- Интерактивная схема: «Замкнутый круг» после переезда -->
+        <div class="ch6-loop" data-loop-widget data-doubt-trigger data-reveal>
+          <div class="ch6-loop__head">
+            <span class="ch6-loop__kicker">Интерактивная схема · Нажмите на звено цепи</span>
+            <h3 class="ch6-loop__title">Как возникает замкнутый круг после выхода из опасных отношений</h3>
+          </div>
+
+          <div class="ch6-loop__ring" role="tablist" aria-label="Этапы замкнутого круга после переезда">
+            <button type="button" class="ch6-loop__node is-active" role="tab" aria-selected="true" data-loop-node="0">
+              <span class="ch6-loop__num">01</span>
+              <span class="ch6-loop__name">Угрозы и частые переезды</span>
+            </button>
+            <button type="button" class="ch6-loop__node" role="tab" aria-selected="false" data-loop-node="1">
+              <span class="ch6-loop__num">02</span>
+              <span class="ch6-loop__name">Нет постоянной регистрации</span>
+            </button>
+            <button type="button" class="ch6-loop__node" role="tab" aria-selected="false" data-loop-node="2">
+              <span class="ch6-loop__num">03</span>
+              <span class="ch6-loop__name">Сложно работать и лечиться</span>
+            </button>
+            <button type="button" class="ch6-loop__node" role="tab" aria-selected="false" data-loop-node="3">
+              <span class="ch6-loop__num">04</span>
+              <span class="ch6-loop__name">Недоступно стабильное жильё</span>
+            </button>
+          </div>
+
+          <div class="ch6-loop__panel" data-loop-output aria-live="polite">
+            <span class="ch6-loop__step-tag">Звено 01 → 02</span>
+            <h4 class="ch6-loop__panel-title">Вынужденная смена адреса ломает базовую стабильность</h4>
+            <p class="ch6-loop__panel-text">
+              Когда человек вынужден часто менять место жительства из-за угроз и давления, семья теряет привязку к району, школе и постоянной регистрации.
+            </p>
+          </div>
+        </div>
+
+        <!-- Финальные абзацы главы -->
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            Если человек вынужден часто менять место жительства из-за угроз, ему становится труднее устроить детей в школу, прикрепиться к поликлинике, официально работать и получать положенные услуги. Возникает замкнутый круг: без стабильного жилья сложно восстановить документы и доход, а без документов и дохода — найти стабильное жильё.
+          </p>
+        </div>
+
+        <blockquote class="chapter__statement" data-reveal>
+          <p>
+            Поэтому помощь после насилия не может ограничиваться временным убежищем или юридической консультацией. Человеку нужно иметь возможность безопасно жить после выхода из кризисного центра, содержать детей, лечиться и постепенно возвращаться к самостоятельной жизни.
+          </p>
+        </blockquote>
+
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК 8: ГЛАВА 7 («ЗАКОН ЕСТЬ. КАК ОН РАБОТАЕТ НА ПРАКТИКЕ?») ==================== -->
+    <section
+      class="chapter chapter--light ch7-section"
+      id="chapter-7"
+      data-chapter-label="07 · Закон есть. Как он работает на практике?"
+      aria-labelledby="ch7-title"
+    >
+
+      <!-- Tilda-сцена -->
+      <div class="tilda-scene" data-tilda-scene>
+        <div class="tilda-scene__sticky">
+          <div class="tilda-scene__media-layer" data-tilda-media>
+            <img
+              src="images/89212790-scales-of-justice-symbol-legal-law-concept-image.png"
+              alt="Закон есть. Как он работает на практике?"
+              class="tilda-scene__img"
+              loading="lazy"
+            >
+            <div class="tilda-scene__scrim" aria-hidden="true"></div>
+          </div>
+
+          <header class="tilda-scene__header-layer" data-tilda-header>
+            <span class="tilda-scene__kicker">Глава 07</span>
+            <h2 class="tilda-scene__title" id="ch7-title">Закон есть. Как он работает на практике?</h2>
+          </header>
+
+          <div class="tilda-scene__lead-layer" data-tilda-lead>
+            <p class="tilda-scene__lead-text">
+              В Казахстане законодательство в сфере противодействия семейно-бытовому насилию менялось. В 2024 году были приняты поправки, которые вернули уголовную ответственность за побои и умышленное причинение лёгкого вреда здоровью.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Основной контент главы -->
+      <div class="chapter__container">
+
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p class="chapter__lead-para">
+            Общественное внимание к проблеме усилилось после дела Салтанат Нукеновой, однако домашнее насилие не сводится к одному громкому уголовному делу. Для защиты пострадавших важны не только наказания за тяжкие преступления, но и меры, которые позволяют предотвратить повторное насилие.
+          </p>
+
+          <p>
+            С 2026 года действует Закон Республики Казахстан «О профилактике правонарушений». Его статья 60 предусматривает защитное предписание. Оно может быть вынесено для обеспечения безопасности пострадавшего, если нет оснований для административного или уголовно-процессуального задержания.
+          </p>
+        </div>
+
+        <!-- Интерактивная схема защитного предписания (ст. 60 Закона РК) -->
+        <div class="ch7-order-widget" data-order-widget data-reveal>
+          <div class="ch7-order-widget__head">
+            <span class="ch7-order-widget__kicker">Статья 60 · Закон РК «О профилактике правонарушений» (с 2026 года)</span>
+            <h3 class="ch7-order-widget__title">Как устроено защитное предписание</h3>
+          </div>
+
+          <div class="ch7-order-tabs" role="tablist" aria-label="Параметры защитного предписания">
+            <button type="button" class="ch7-order-tab is-active" role="tab" aria-selected="true" data-order-step="0">
+              <span class="ch7-order-tab__val">30 суток</span>
+              <span class="ch7-order-tab__label">Срок действия</span>
+            </button>
+            <button type="button" class="ch7-order-tab" role="tab" aria-selected="false" data-order-step="1">
+              <span class="ch7-order-tab__val">4 запрета</span>
+              <span class="ch7-order-tab__label">Ограничения</span>
+            </button>
+            <button type="button" class="ch7-order-tab" role="tab" aria-selected="false" data-order-step="2">
+              <span class="ch7-order-tab__val">Раз в 7 дней</span>
+              <span class="ch7-order-tab__label">Контроль</span>
+            </button>
+            <button type="button" class="ch7-order-tab" role="tab" aria-selected="false" data-order-step="3">
+              <span class="ch7-order-tab__val">Санкции</span>
+              <span class="ch7-order-tab__label">Нарушение</span>
+            </button>
+          </div>
+
+          <div class="ch7-order-detail" data-order-output aria-live="polite">
+            <h4 class="ch7-order-detail__title">Защита до завершения длительного суда</h4>
+            <p class="ch7-order-detail__text">
+              Защитное предписание действует 30 суток и выносится, если нет оснований для административного или уголовно-процессуального задержания. Оно позволяет установить ограничения и контроль незамедлительно.
+            </p>
+          </div>
+        </div>
+
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            Защитное предписание действует 30 суток. Оно запрещает совершать насилие, разыскивать и преследовать пострадавшего, посещать его и вступать с ним в контакт против его воли. Проверка соблюдения предписания должна проводиться не реже одного раза в семь календарных дней. За нарушение предусмотрена ответственность.
+          </p>
+
+          <p>
+            Это важный механизм, потому что он позволяет установить ограничения и контроль, не дожидаясь завершения длительного судебного процесса. Но эффективность любой правовой нормы зависит от того, насколько своевременно её применяют, как контролируют исполнение и может ли пострадавший сообщить о нарушении без дополнительного риска для себя.
+          </p>
+        </div>
+
+        <!-- СТАТИСТИЧЕСКИЙ БЛОК №1: ПРАВОПРИМЕНЕНИЕ (КАЗАХСТАН / РОССИЯ) -->
+        <div class="stat-compare" data-country-switch data-doubt-trigger data-reveal>
+          <div class="stat-compare__toolbar">
+            <div>
+              <span class="stat-compare__kicker">Сравнительная статистика · Правоприменение</span>
+              <h3 class="stat-compare__heading">Как выглядят официальные цифры в Казахстане и России</h3>
+            </div>
+
+            <div class="country-tabs" role="tablist" aria-label="Выбор страны для статистики правоприменения">
+              <button
+                type="button"
+                class="country-tabs__btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="ch7-law-kz"
+                id="ch7-law-tab-kz"
+                data-country-tab="kz"
+              >
+                Казахстан
+              </button>
+              <button
+                type="button"
+                class="country-tabs__btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="ch7-law-ru"
+                id="ch7-law-tab-ru"
+                data-country-tab="ru"
+              >
+                Россия
+              </button>
+            </div>
+          </div>
+
+          <!-- Казахстан -->
+          <div
+            class="stat-compare__panel is-active"
+            role="tabpanel"
+            id="ch7-law-kz"
+            aria-labelledby="ch7-law-tab-kz"
+            data-country-panel="kz"
+          >
+            <div class="stat-wrap">
+              <div class="stat-box" data-stat-bars id="lr3-stats">
+                <div class="stat-box__header">Семейно-бытовое насилие в Казахстане: 9 месяцев 2026 года</div>
+                <div class="stat-box__source">Источник: портал gov.kz</div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Привлечено к ответственности</span>
+                    <span class="stat-item__val">&gt; 90 000</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill" data-w="100"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Вынесено защитных предписаний</span>
+                    <span class="stat-item__val">&gt; 73 000</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g2" data-w="81"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Административный арест</span>
+                    <span class="stat-item__val">25 000</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g3" data-w="28"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Наказано за нарушение предписания</span>
+                    <span class="stat-item__val">20 500</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g4" data-w="23"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Женщин с детьми размещено в кризисных центрах</span>
+                    <span class="stat-item__val">4 500</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g5" data-w="5"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Россия -->
+          <div
+            class="stat-compare__panel"
+            role="tabpanel"
+            id="ch7-law-ru"
+            aria-labelledby="ch7-law-tab-ru"
+            data-country-panel="ru"
+            hidden
+          >
+            <div class="stat-wrap stat-wrap--stack">
+              <div class="stat-box" data-stat-bars id="ch7-ru-courts">
+                <div class="stat-box__header">Дела о побоях в российских судах: итоги 2025 года</div>
+                <div class="stat-box__source">Источник: Судебный департамент при Верховном суде РФ</div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Рассмотрено дел по ст. 6.1.1 КоАП РФ («Побои»)</span>
+                    <span class="stat-item__val">116 268</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill" data-w="100"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Назначено административное наказание (62,9% дел)</span>
+                    <span class="stat-item__val">73 169</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g2" data-w="63"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Прекращено дел по всем основаниям (7,5%)</span>
+                    <span class="stat-item__val">8 735</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g4" data-w="8"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Осуждено по уголовной ст. 116.1 ч. 1 УК РФ (повторные побои)</span>
+                    <span class="stat-item__val">987</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g5" data-w="2"></div>
+                  </div>
+                </div>
+
+                <p class="stat-box__footnote">
+                  В отличие от Казахстана, в России нет отдельного закона о профилактике домашнего насилия и механизма защитных предписаний, а первичные побои с 2017 года рассматриваются как административное правонарушение.
+                </p>
+              </div>
+
+              <div class="stat-box" data-stat-bars id="ch7-ru-femicide">
+                <div class="stat-box__header">Доля домашнего насилия в приговорах об убийствах женщин в РФ (2024–2025 гг.)</div>
+                <div class="stat-box__source">Источник: исследование «Алгоритм света» (Консорциум женских НПО), анализ 9 559 приговоров</div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Все жертвы домашнего насилия среди убитых женщин</span>
+                    <span class="stat-item__val">71%</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill" data-w="71"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">В том числе погибли от рук партнёров (мужья, бывшие мужья, сожители)</span>
+                    <span class="stat-item__val">55%</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g2" data-w="55"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">В том числе погибли от рук родственников</span>
+                    <span class="stat-item__val">16%</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g4" data-w="16"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            По данным, опубликованным на портале gov.kz, за девять месяцев 2026 года в Казахстане к ответственности за семейно-бытовое насилие привлекли более 90 тысяч человек. Из них 25 тысяч подверглись административному аресту. За этот период было вынесено свыше 73 тысяч защитных предписаний, а 20,5 тысячи человек наказали за их нарушение. В кризисных центрах разместили 4,5 тысячи женщин с детьми.
+          </p>
+
+          <p>
+            Эти цифры говорят о масштабах работы правоохранительных органов и социальных служб. Но их важно правильно интерпретировать: количество привлечённых к ответственности — не общее число всех пострадавших от домашнего насилия. За статистикой остаются те, кто не обращался за помощью, не смог добиться защиты или продолжает жить в опасной ситуации.
+          </p>
+        </div>
+
+        <!-- СТАТИСТИЧЕСКИЙ БЛОК №2: КРИЗИСНЫЕ ЦЕНТРЫ (КАЗАХСТАН / РОССИЯ) -->
+        <div class="stat-compare" data-country-switch data-reveal>
+          <div class="stat-compare__toolbar">
+            <div>
+              <span class="stat-compare__kicker">Инфраструктура поддержки · Специальные социальные услуги</span>
+              <h3 class="stat-compare__heading">Доступность кризисных центров</h3>
+            </div>
+
+            <div class="country-tabs" role="tablist" aria-label="Выбор страны для статистики кризисных центров">
+              <button
+                type="button"
+                class="country-tabs__btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="ch7-centers-kz"
+                id="ch7-centers-tab-kz"
+                data-country-tab="kz"
+              >
+                Казахстан
+              </button>
+              <button
+                type="button"
+                class="country-tabs__btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="ch7-centers-ru"
+                id="ch7-centers-tab-ru"
+                data-country-tab="ru"
+              >
+                Россия
+              </button>
+            </div>
+          </div>
+
+          <!-- Казахстан -->
+          <div
+            class="stat-compare__panel is-active"
+            role="tabpanel"
+            id="ch7-centers-kz"
+            aria-labelledby="ch7-centers-tab-kz"
+            data-country-panel="kz"
+          >
+            <div class="stat-wrap">
+              <div class="stat-box" data-stat-bars id="ch7-kz-centers">
+                <div class="stat-box__header">Специальные социальные услуги пострадавшим в Казахстане</div>
+                <div class="stat-box__source">Источник: Министерство труда и социальной защиты населения РК, 2026 год</div>
+
+                <div class="stat-kpis">
+                  <div class="stat-kpi">
+                    <span class="stat-kpi__val">29</span>
+                    <span class="stat-kpi__label">организаций спецсоцуслуг действует в стране</span>
+                  </div>
+                  <div class="stat-kpi">
+                    <span class="stat-kpi__val">&gt; 13 000</span>
+                    <span class="stat-kpi__label">человек получили помощь за 2023–2025 годы</span>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Получили помощь в I полугодии 2026 года (всего граждан)</span>
+                    <span class="stat-item__val">1 877</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill" data-w="100"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Из них дети (69,2% от всех получивших помощь)</span>
+                    <span class="stat-item__val">1 299</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g2" data-w="69"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Взрослые пострадавшие (30,8%)</span>
+                    <span class="stat-item__val">578</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g4" data-w="31"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Россия -->
+          <div
+            class="stat-compare__panel"
+            role="tabpanel"
+            id="ch7-centers-ru"
+            aria-labelledby="ch7-centers-tab-ru"
+            data-country-panel="ru"
+            hidden
+          >
+            <div class="stat-wrap">
+              <div class="stat-box" data-stat-bars id="ch7-ru-centers">
+                <div class="stat-box__header">Кризисные центры для женщин в России</div>
+                <div class="stat-box__source">Источник: Министерство труда и социальной защиты РФ, 2025 год</div>
+
+                <div class="stat-kpis">
+                  <div class="stat-kpi">
+                    <span class="stat-kpi__val">205</span>
+                    <span class="stat-kpi__label">кризисных центров в 68 регионах (против 134 годом ранее)</span>
+                  </div>
+                  <div class="stat-kpi">
+                    <span class="stat-kpi__val">2 500</span>
+                    <span class="stat-kpi__label">мест суммарно по всей стране</span>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Специализированные стационарные отделения (из 205 центров)</span>
+                    <span class="stat-item__val">142</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill" data-w="69"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Государственные кризисные центры</span>
+                    <span class="stat-item__val">31</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g3" data-w="15"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-item__top">
+                    <span class="stat-item__name">Регионы, охваченные сетью кризисных центров (68 из 89)</span>
+                    <span class="stat-item__val">76%</span>
+                  </div>
+                  <div class="stat-item__track">
+                    <div class="stat-item__fill stat-item__fill--g2" data-w="76"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter__narrow chapter__prose" data-doubt-trigger data-reveal>
+          <p>
+            Есть и другая сторона вопроса — доступность помощи. По данным Министерства труда и социальной защиты населения, опубликованным в 2026 году, в стране действуют 29 организаций, оказывающих специальные социальные услуги пострадавшим от бытового насилия. За 2023–2025 годы такими услугами воспользовались более 13 тысяч человек. По итогам первого полугодия 2026 года помощь получили 1 877 граждан, в том числе 1 299 детей.
+          </p>
+        </div>
+
+        <blockquote class="chapter__statement" data-doubt-trigger data-reveal>
+          <p>
+            Кризисные центры могут предоставить временное проживание, психологическую, социальную, медицинскую и юридическую помощь. Это необходимая часть системы защиты. Однако временное размещение не решает автоматически вопрос о постоянном жилье, работе, доходе и восстановлении документов. После выхода из центра человек всё ещё может оказаться один на один с прежними трудностями.
+          </p>
+        </blockquote>
+
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК 9: ГЛАВА 8 («ПОЧЕМУ ОДНОЙ СИСТЕМЫ НАКАЗАНИЙ НЕДОСТАТОЧНО?») ==================== -->
+    <section
+      class="chapter chapter--dark ch8-section"
+      id="chapter-8"
+      data-chapter-label="08 · Почему одной системы наказаний недостаточно?"
+      aria-labelledby="ch8-title"
+    >
+
+      <!-- Tilda-сцена -->
+      <div class="tilda-scene" data-tilda-scene>
+        <div class="tilda-scene__sticky">
+          <div class="tilda-scene__media-layer" data-tilda-media>
+            <img
+              src="images/2923505.jpg"
+              alt="Почему одной системы наказаний недостаточно?"
+              class="tilda-scene__img"
+              loading="lazy"
+            >
+            <div class="tilda-scene__scrim" aria-hidden="true"></div>
+          </div>
+
+          <header class="tilda-scene__header-layer" data-tilda-header>
+            <span class="tilda-scene__kicker">Глава 08</span>
+            <h2 class="tilda-scene__title" id="ch8-title">Почему одной системы наказаний недостаточно?</h2>
+          </header>
+
+          <div class="tilda-scene__lead-layer" data-tilda-lead>
+            <p class="tilda-scene__lead-text">
+              Домашнее насилие требует не одной меры, а последовательной работы разных институтов.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Основной контент главы -->
+      <div class="chapter__container">
+
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p class="chapter__lead-para">
+            Полиция должна реагировать на обращения и оценивать угрозу. Медицинские специалисты — фиксировать травмы и оказывать помощь. Следствие и суд — обеспечивать профессиональное и бережное рассмотрение дел. Социальные службы — помогать с жильём, документами и восстановлением самостоятельности. Детям, пережившим насилие или ставшим его свидетелями, необходима отдельная поддержка.
+          </p>
+        </div>
+
+        <!-- Интерактивный блок: «Экосистема защиты» -->
+        <div class="ch8-ecosystem" data-ecosystem-widget data-doubt-trigger data-reveal>
+          <div class="ch8-ecosystem__head">
+            <div>
+              <span class="ch8-ecosystem__kicker">Интерактивная модель · 5 опор безопасности</span>
+              <h3 class="ch8-ecosystem__title">Что происходит, когда выпадает хотя бы одно звено</h3>
+            </div>
+
+            <div class="ch8-presets" role="group" aria-label="Готовые сценарии работы системы">
+              <button type="button" class="ch8-presets__btn is-active" data-eco-preset="punishment">
+                Только наказание
+              </button>
+              <button type="button" class="ch8-presets__btn" data-eco-preset="full">
+                Полная система защиты
+              </button>
+            </div>
+          </div>
+
+          <div class="ch8-pillars" role="group" aria-label="Институты помощи пострадавшим">
+            <button type="button" class="ch8-pillar is-active" data-eco-pillar="police" aria-pressed="true">
+              <span class="ch8-pillar__top">
+                <span class="ch8-pillar__num">01</span>
+                <span class="ch8-pillar__status">Включено</span>
+              </span>
+              <span class="ch8-pillar__name">Полиция</span>
+              <span class="ch8-pillar__desc">Реагирует на обращения и оценивает уровень угрозы</span>
+            </button>
+
+            <button type="button" class="ch8-pillar" data-eco-pillar="medicine" aria-pressed="false">
+              <span class="ch8-pillar__top">
+                <span class="ch8-pillar__num">02</span>
+                <span class="ch8-pillar__status">Выпало</span>
+              </span>
+              <span class="ch8-pillar__name">Медицина</span>
+              <span class="ch8-pillar__desc">Фиксирует травмы, лечит и поддерживает здоровье</span>
+            </button>
+
+            <button type="button" class="ch8-pillar is-active" data-eco-pillar="court" aria-pressed="true">
+              <span class="ch8-pillar__top">
+                <span class="ch8-pillar__num">03</span>
+                <span class="ch8-pillar__status">Включено</span>
+              </span>
+              <span class="ch8-pillar__name">Следствие и суд</span>
+              <span class="ch8-pillar__desc">Обеспечивают профессиональное и бережное рассмотрение дел</span>
+            </button>
+
+            <button type="button" class="ch8-pillar" data-eco-pillar="social" aria-pressed="false">
+              <span class="ch8-pillar__top">
+                <span class="ch8-pillar__num">04</span>
+                <span class="ch8-pillar__status">Выпало</span>
+              </span>
+              <span class="ch8-pillar__name">Социальные службы</span>
+              <span class="ch8-pillar__desc">Помогают с жильём, документами и самостоятельностью</span>
+            </button>
+
+            <button type="button" class="ch8-pillar" data-eco-pillar="children" aria-pressed="false">
+              <span class="ch8-pillar__top">
+                <span class="ch8-pillar__num">05</span>
+                <span class="ch8-pillar__status">Выпало</span>
+              </span>
+              <span class="ch8-pillar__name">Поддержка детей</span>
+              <span class="ch8-pillar__desc">Отдельная помощь пережившим насилие и свидетелям</span>
+            </button>
+          </div>
+
+          <div class="ch8-meter">
+            <div class="ch8-meter__head">
+              <span class="ch8-meter__label">Уровень реальной защищённости семьи</span>
+              <strong class="ch8-meter__score" data-eco-score>2 из 5 опор</strong>
+            </div>
+            <div class="ch8-meter__track">
+              <div class="ch8-meter__fill" data-eco-bar style="width: 40%;"></div>
+            </div>
+            <p class="ch8-meter__summary" data-eco-summary aria-live="polite">
+              Дело доведено до приговора, но без медицины, социальной поддержки и работы с детьми семья после суда остаётся без жилья, дохода, лечения и защиты от последствий травмы.
+            </p>
+          </div>
+        </div>
+
+        <div class="chapter__narrow chapter__prose" data-doubt-trigger data-reveal>
+          <p>
+            Но есть и общественная сторона проблемы. Пока насилие называют «семейным конфликтом», а пострадавшего спрашивают, почему он не ушёл раньше, ответственность продолжает смещаться с агрессора на жертву. Молчание поддерживается не только страхом перед человеком, который применяет насилие, но и ожиданием осуждения со стороны окружающих.
+          </p>
+        </div>
+
+        <!-- Позиция Анар + цветная фотография героини на работе сейчас -->
+        <div class="ch8-heroine-grid" data-doubt-trigger data-reveal>
+          <figure class="heroine-feature ch8-photo">
+            <div class="heroine-feature__frame">
+              <img
+                src="images/anara-na-rabote-sejchas.jpg"
+                alt="Анар Боранбаева на работе сейчас"
+                class="heroine-feature__img"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="heroine-feature__caption">
+              <span class="heroine-feature__tag">Анар сегодня</span>
+              <span class="heroine-feature__text">Возвращение к самостоятельной жизни требует долгой поддержки уже после окончания судебных процессов.</span>
+            </figcaption>
+          </figure>
+
+          <div class="ch8-heroine-body">
+            <div class="chapter__prose">
+              <p>
+                В интервью Youth.kz Анар говорила, что меняться должны одновременно отношение общества, работа полиции, судебная практика и исполнение законов. Она также подчёркивала, что после судебных процессов женщины могут оставаться с финансовыми долгами, а дети — сталкиваться с буллингом. По её мнению, государству необходимо продумать механизмы поддержки таких семей.
+              </p>
+
+              <p>
+                Это важное замечание: помощь не должна заканчиваться в день вынесения приговора. Если человек после суда остаётся без жилья, денег, медицинской и психологической поддержки, формально завершённое дело не означает, что он вернулся к безопасной жизни.
+              </p>
+            </div>
+
+            <aside class="ch8-vectors" aria-label="Что должно меняться одновременно">
+              <span class="ch8-vectors__kicker">Позиция героини · 4 одновременных шага</span>
+              <ul class="ch8-vectors__list">
+                <li><span class="ch8-vectors__num">01</span><span>Отношение общества</span></li>
+                <li><span class="ch8-vectors__num">02</span><span>Работа полиции</span></li>
+                <li><span class="ch8-vectors__num">03</span><span>Судебная практика</span></li>
+                <li><span class="ch8-vectors__num">04</span><span>Исполнение законов и поддержка после суда</span></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Финальный смысловой акцент главы -->
+        <div class="ch8-closing" data-reveal>
+          <p class="ch8-closing__intro">
+            Не менее важно, чтобы общество перестало оценивать действия пострадавших задним числом.
+          </p>
+
+          <div class="ch8-triad" aria-label="Ключевые тезисы о положении пострадавших">
+            <div class="ch8-triad__item">
+              <span class="ch8-triad__line" aria-hidden="true"></span>
+              <p>Не каждый человек может уйти сразу.</p>
+            </div>
+            <div class="ch8-triad__item">
+              <span class="ch8-triad__line" aria-hidden="true"></span>
+              <p>Не каждый готов публично рассказывать о пережитом.</p>
+            </div>
+            <div class="ch8-triad__item">
+              <span class="ch8-triad__line" aria-hidden="true"></span>
+              <p>И не каждый после ухода оказывается в безопасности.</p>
+            </div>
+          </div>
+
+          <blockquote class="chapter__statement">
+            <p>Эти обстоятельства не делают человека виноватым в насилии.</p>
+          </blockquote>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК 10: ГЛАВА 9 («ЕСЛИ НАСИЛИЕ ПРОИСХОДИТ РЯДОМ: ГДЕ ИСКАТЬ ПОМОЩЬ?») ==================== -->
+    <section
+      class="chapter chapter--light ch9-section"
+      id="chapter-9"
+      data-chapter-label="09 · Где искать помощь?"
+      aria-labelledby="ch9-title"
+    >
+
+      <!-- Tilda-сцена -->
+      <div class="tilda-scene" data-tilda-scene>
+        <div class="tilda-scene__sticky">
+          <div class="tilda-scene__media-layer" data-tilda-media>
+            <img
+              src="images/istockphoto-916253102-612x612.jpg"
+              alt="Если насилие происходит рядом: где искать помощь?"
+              class="tilda-scene__img"
+              loading="lazy"
+            >
+            <div class="tilda-scene__scrim" aria-hidden="true"></div>
+          </div>
+
+          <header class="tilda-scene__header-layer" data-tilda-header>
+            <span class="tilda-scene__kicker">Глава 09</span>
+            <h2 class="tilda-scene__title" id="ch9-title">Если насилие происходит рядом: где искать помощь?</h2>
+          </header>
+
+          <div class="tilda-scene__lead-layer" data-tilda-lead>
+            <p class="tilda-scene__lead-text">
+              Если вы сами столкнулись с насилием или знаете человека, который оказался в такой ситуации, не обязательно справляться в одиночку.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Основной контент главы -->
+      <div class="chapter__container">
+
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p class="chapter__lead-para">
+            В Казахстане работают организации, которые оказывают юридическую, психологическую и социальную помощь. Ниже собраны проверенные контакты служб поддержки в Казахстане, а также действующие линии помощи в России — на случай, если поддержка нужна читателям в обеих странах.
+          </p>
+        </div>
+
+        <!-- ИНТЕРАКТИВНЫЙ СПРАВОЧНИК КОНТАКТОВ (КАЗАХСТАН / РОССИЯ) -->
+        <div class="help-directory" data-country-switch data-reveal>
+          <div class="help-directory__toolbar">
+            <div>
+              <span class="help-directory__kicker">Контакты экстренной и профильной поддержки</span>
+              <h3 class="help-directory__heading">Куда можно обратиться за помощью</h3>
+            </div>
+
+            <div class="country-tabs" role="tablist" aria-label="Выбор страны для контактов помощи">
+              <button
+                type="button"
+                class="country-tabs__btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="ch9-help-kz"
+                id="ch9-help-tab-kz"
+                data-country-tab="kz"
+              >
+                Казахстан
+              </button>
+              <button
+                type="button"
+                class="country-tabs__btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="ch9-help-ru"
+                id="ch9-help-tab-ru"
+                data-country-tab="ru"
+              >
+                Россия
+              </button>
+            </div>
+          </div>
+
+          <!-- КАЗАХСТАН -->
+          <div
+            class="help-directory__panel is-active"
+            role="tabpanel"
+            id="ch9-help-kz"
+            aria-labelledby="ch9-help-tab-kz"
+            data-country-panel="kz"
+          >
+            <div class="help-grid">
+              <article class="help-card help-card--priority">
+                <div class="help-card__top">
+                  <span class="help-card__badge">Круглосуточно · 24/7</span>
+                  <span class="help-card__num">111</span>
+                </div>
+                <h4 class="help-card__title">Контакт-центр 111</h4>
+                <p class="help-card__desc">
+                  Круглосуточно консультирует по вопросам защиты прав женщин, детей и семьи, оказывает психологическую поддержку и помогает взаимодействовать с государственными службами.
+                </p>
+                <div class="help-card__actions">
+                  <a href="tel:111" class="help-btn help-btn--primary">Позвонить 111</a>
+                  <button type="button" class="help-btn" data-copy-btn data-copy-text="111">
+                    Скопировать номер
+                  </button>
+                </div>
+              </article>
+
+              <article class="help-card help-card--priority">
+                <div class="help-card__top">
+                  <span class="help-card__badge">Телефон доверия</span>
+                  <span class="help-card__num">150</span>
+                </div>
+                <h4 class="help-card__title">Союз кризисных центров Казахстана</h4>
+                <p class="help-card__desc">
+                  Национальная линия доверия по номеру 150. Через проект «Вставай за свои права» можно получить бесплатную юридическую и психологическую консультацию.
+                </p>
+                <div class="help-card__actions">
+                  <a href="tel:150" class="help-btn help-btn--primary">Позвонить 150</a>
+                  <button type="button" class="help-btn" data-copy-btn data-copy-text="150">
+                    Скопировать номер
+                  </button>
+                  <a
+                    href="https://nasilyunet.kz/"
+                    class="help-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    nasilyunet.kz ↗
+                  </a>
+                </div>
+              </article>
+
+              <article class="help-card">
+                <div class="help-card__top">
+                  <span class="help-card__badge">Правовая помощь</span>
+                  <span class="help-card__num">Юристы</span>
+                </div>
+                <h4 class="help-card__title">Правовой центр женских инициатив «Сана Сезім»</h4>
+                <p class="help-card__desc">
+                  Специализированная правовая помощь женщинам и детям, пострадавшим от насилия и нарушения прав.
+                </p>
+                <div class="help-card__actions">
+                  <a
+                    href="https://sanasezim.org/"
+                    class="help-btn help-btn--primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Перейти на sanasezim.org ↗
+                  </a>
+                </div>
+              </article>
+
+              <article class="help-card">
+                <div class="help-card__top">
+                  <span class="help-card__badge">Временное убежище</span>
+                  <span class="help-card__num">Регионы</span>
+                </div>
+                <h4 class="help-card__title">Кризисные центры в регионах Казахстана</h4>
+                <p class="help-card__desc">
+                  Могут предоставить временное безопасное проживание, психологическую, социальную и юридическую поддержку.
+                </p>
+                <div class="help-card__actions">
+                  <a
+                    href="https://socialombudsman.kz/deyatelnost/spisok-krizisnyh-centrov"
+                    class="help-btn help-btn--primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Список центров по регионам ↗
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <aside class="help-notice" aria-label="Статус работы фонда #НеМолчиKZ">
+              <span class="help-notice__tag">Важное уточнение</span>
+              <p class="help-notice__text">
+                Фонд #НеМолчиKZ также известен юридической и информационной помощью пострадавшим, однако на момент подготовки материала его горячая линия приостановлена, а новые обращения временно не принимаются.
+              </p>
+            </aside>
+          </div>
+
+          <!-- РОССИЯ -->
+          <div
+            class="help-directory__panel"
+            role="tabpanel"
+            id="ch9-help-ru"
+            aria-labelledby="ch9-help-tab-ru"
+            data-country-panel="ru"
+            hidden
+          >
+            <div class="help-grid">
+              <article class="help-card help-card--priority">
+                <div class="help-card__top">
+                  <span class="help-card__badge">Круглосуточно · Бесплатно · Анонимно</span>
+                  <span class="help-card__num">8 800 7000 600</span>
+                </div>
+                <h4 class="help-card__title">Всероссийский телефон доверия для женщин</h4>
+                <p class="help-card__desc">
+                  Работает на базе АНО «Центр ресурсной помощи». Круглосуточная эмоциональная и информационная поддержка пострадавших от домашнего насилия и поиск профильных служб в регионах.
+                </p>
+                <div class="help-card__actions">
+                  <a href="tel:88007000600" class="help-btn help-btn--primary">Позвонить</a>
+                  <button type="button" class="help-btn" data-copy-btn data-copy-text="8 800 7000 600">
+                    Скопировать номер
+                  </button>
+                  <a
+                    href="https://woman-help.online/"
+                    class="help-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    woman-help.online ↗
+                  </a>
+                </div>
+              </article>
+
+              <article class="help-card">
+                <div class="help-card__top">
+                  <span class="help-card__badge">Юридическая защита · Вся РФ</span>
+                  <span class="help-card__num">Право</span>
+                </div>
+                <h4 class="help-card__title">Консорциум женских неправительственных объединений</h4>
+                <p class="help-card__desc">
+                  Бесплатное юридическое сопровождение и консультации для пострадавших от домашнего насилия по всей территории России.
+                </p>
+                <div class="help-card__actions">
+                  <a
+                    href="https://wcons.net/"
+                    class="help-btn help-btn--primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Перейти на wcons.net ↗
+                  </a>
+                </div>
+              </article>
+
+              <article class="help-card">
+                <div class="help-card__top">
+                  <span class="help-card__badge">Пн–Сб, 10:00–20:00 мск</span>
+                  <span class="help-card__num">+7 (499) 901-02-01</span>
+                </div>
+                <h4 class="help-card__title">Центр «Сёстры»</h4>
+                <p class="help-card__desc">
+                  Бесплатная конфиденциальная помощь пережившим сексуализированное насилие: телефон доверия, кризисная почта (online@sisters-help.ru) и консультации психологов.
+                </p>
+                <div class="help-card__actions">
+                  <a href="tel:+74999010201" class="help-btn help-btn--primary">Позвонить</a>
+                  <button type="button" class="help-btn" data-copy-btn data-copy-text="+7 (499) 901-02-01">
+                    Скопировать номер
+                  </button>
+                  <a
+                    href="https://sisters-help.ru/"
+                    class="help-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    sisters-help.ru ↗
+                  </a>
+                </div>
+              </article>
+
+              <article class="help-card">
+                <div class="help-card__top">
+                  <span class="help-card__badge">Убежище и сопровождение</span>
+                  <span class="help-card__num">+7 (499) 110-00-41</span>
+                </div>
+                <h4 class="help-card__title">Кризисный центр «Китеж»</h4>
+                <p class="help-card__desc">
+                  Бесплатное проживание, психологическая и социальная помощь, содействие в восстановлении документов и поиске работы (Москва, Подмосковье, Ярославская область).
+                </p>
+                <div class="help-card__actions">
+                  <a href="tel:+74991100041" class="help-btn help-btn--primary">Позвонить</a>
+                  <button type="button" class="help-btn" data-copy-btn data-copy-text="+7 (499) 110-00-41">
+                    Скопировать номер
+                  </button>
+                  <a
+                    href="https://kitezh-center.ru/"
+                    class="help-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    kitezh-center.ru ↗
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <aside class="help-notice" aria-label="Дополнительные линии помощи в России">
+              <span class="help-notice__tag">Дополнительные линии и регионы РФ</span>
+              <p class="help-notice__text">
+                Единый круглосуточный телефон доверия для детей и подростков: <strong>8 800 2000 122</strong>. Экстренная психологическая помощь МЧС РФ: <strong>+7 (495) 989-50-50</strong>. Найти ближайший региональный кризисный центр можно на карте <a href="https://nasiliu.net/karta-pomoshhi/" target="_blank" rel="noopener noreferrer">nasiliu.net/karta-pomoshhi ↗</a>.
+              </p>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Интерактивная памятка для окружения -->
+        <div class="ch9-guide" data-bystander-widget data-reveal>
+          <div class="ch9-guide__head">
+            <div>
+              <span class="ch9-guide__kicker">Интерактивная памятка · Для друзей, коллег и родственников</span>
+              <h3 class="ch9-guide__title">Что может сделать окружение, чтобы помочь, а не навредить</h3>
+            </div>
+            <p class="ch9-guide__hint">Нажмите на шаг, чтобы сравнить бережную поддержку и частую ошибку</p>
+          </div>
+
+          <div class="ch9-guide__grid">
+            <button type="button" class="ch9-step-card is-open" data-guide-card aria-expanded="true">
+              <span class="ch9-step-card__head">
+                <span class="ch9-step-card__num">01</span>
+                <span class="ch9-step-card__title">Выслушать без обвинений</span>
+                <span class="ch9-step-card__toggle" aria-hidden="true">+</span>
+              </span>
+              <span class="ch9-step-card__body">
+                <span class="ch9-step-card__do"><strong>Стоит:</strong> дать человеку выговориться, показать, что вы на его стороне и верите ему.</span>
+                <span class="ch9-step-card__dont"><strong>Не стоит:</strong> спрашивать «почему ты терпела?» и оценивать прошлые решения.</span>
+              </span>
+            </button>
+
+            <button type="button" class="ch9-step-card" data-guide-card aria-expanded="false">
+              <span class="ch9-step-card__head">
+                <span class="ch9-step-card__num">02</span>
+                <span class="ch9-step-card__title">Не требовать немедленного ухода</span>
+                <span class="ch9-step-card__toggle" aria-hidden="true">+</span>
+              </span>
+              <span class="ch9-step-card__body">
+                <span class="ch9-step-card__do"><strong>Стоит:</strong> уважать право человека принимать решения в безопасном для него темпе.</span>
+                <span class="ch9-step-card__dont"><strong>Не стоит:</strong> ставить ультиматумы или действовать за спиной пострадавшего.</span>
+              </span>
+            </button>
+
+            <button type="button" class="ch9-step-card" data-guide-card aria-expanded="false">
+              <span class="ch9-step-card__head">
+                <span class="ch9-step-card__num">03</span>
+                <span class="ch9-step-card__title">Предложить конкретную опору</span>
+                <span class="ch9-step-card__toggle" aria-hidden="true">+</span>
+              </span>
+              <span class="ch9-step-card__body">
+                <span class="ch9-step-card__do"><strong>Стоит:</strong> помочь связаться с кризисным центром или юристом, предложить сопровождение и практическую поддержку.</span>
+                <span class="ch9-step-card__dont"><strong>Не стоит:</strong> ограничиваться общими советами без реального участия.</span>
+              </span>
+            </button>
+
+            <button type="button" class="ch9-step-card" data-guide-card aria-expanded="false">
+              <span class="ch9-step-card__head">
+                <span class="ch9-step-card__num">04</span>
+                <span class="ch9-step-card__title">Соблюдать границы публичности</span>
+                <span class="ch9-step-card__toggle" aria-hidden="true">+</span>
+              </span>
+              <span class="ch9-step-card__body">
+                <span class="ch9-step-card__do"><strong>Стоит:</strong> подключать правозащитников, журналистов и НПО только с прямого согласия пострадавшего.</span>
+                <span class="ch9-step-card__dont"><strong>Не стоит:</strong> публиковать имя, фото, документы и детали без разрешения — это может создать угрозу для него и детей.</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            Что может сделать окружение? Выслушать без обвинений, не требовать немедленно уйти, помочь связаться с кризисным центром или юристом, предложить сопровождение и практическую поддержку. Если официальные обращения не приводят к реакции, с согласия пострадавшего можно подключить правозащитников, журналистов и общественные организации.
+          </p>
+
+          <p data-doubt-trigger>
+            Публичность может привлечь внимание к ситуации и возможному бездействию ведомств. Но решение об огласке должно оставаться за пострадавшим: публикация имени, фотографий, документов и подробностей без согласия может создать дополнительную опасность для него и детей.
+          </p>
+        </div>
+
+        <blockquote class="chapter__statement" data-reveal>
+          <p>
+            Главное — не оставлять человека один на один с проблемой и не принимать решения за него.
+          </p>
+        </blockquote>
+
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК 11: ГЛАВА 10 («ТАК СТАНОВИТСЯ ЛИ ДОМ КРЕПОСТЬЮ?») ==================== -->
+    <section
+      class="chapter chapter--dark ch10-section"
+      id="chapter-10"
+      data-chapter-label="10 · Так становится ли дом крепостью?"
+      aria-labelledby="ch10-title"
+    >
+
+      <!-- Типографический пролог без фотографии -->
+      <div class="ch10-prologue" data-doubt-trigger>
+        <div class="chapter__container">
+          <header class="ch10-prologue__head" data-reveal>
+            <div class="chapter__meta">
+              <span class="chapter__kicker">Глава 10 · Финал</span>
+              <span class="chapter__num">10</span>
+            </div>
+            <h2 class="ch10-prologue__title" id="ch10-title">
+              Так становится ли дом крепостью<span class="ch10-prologue__qmark">?</span>
+            </h2>
+          </header>
+        </div>
+      </div>
+
+      <!-- Основной контент финальной главы -->
+      <div class="chapter__container">
+
+        <div class="chapter__narrow chapter__prose" data-doubt-trigger data-reveal>
+          <p class="chapter__lead-para">
+            История Анар Боранбаевой не заканчивается судебным приговором. После насилия ей пришлось решать вопросы, которые не должны были становиться продолжением борьбы за безопасность: искать жильё, защищать детей от травли, разбираться с документами, обеспечивать семью и заботиться о здоровье.
+          </p>
+
+          <p>
+            Но было бы ошибкой воспринимать эту историю только как личную трагедию одной женщины. Она показывает, что домашнее насилие — это не отдельный эпизод между партнёрами. Оно может разрушать здоровье, лишать финансовой самостоятельности, затрагивать детей, заставлять семью менять место жительства и годами влиять на её возможности.
+          </p>
+        </div>
+
+        <!-- Смена оптики -->
+        <div class="ch10-shift" data-doubt-trigger data-reveal>
+          <div class="ch10-shift__col ch10-shift__col--old">
+            <span class="ch10-shift__tag">Вопрос, который задают чаще всего</span>
+            <p class="ch10-shift__text">«Почему человек не ушёл раньше?»</p>
+          </div>
+          <div class="ch10-shift__arrow" aria-hidden="true">→</div>
+          <div class="ch10-shift__col ch10-shift__col--new">
+            <span class="ch10-shift__tag">Главный вопрос</span>
+            <p class="ch10-shift__text">
+              «Что должно измениться, чтобы человек мог уйти безопасно, получить защиту, сохранить достоинство и не остаться один на один с последствиями?»
+            </p>
+          </div>
+        </div>
+
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            Поэтому главный вопрос — не только в том, почему человек не ушёл раньше. Важно спросить, что должно измениться, чтобы он мог уйти безопасно, получить защиту, сохранить достоинство и не остаться один на один с последствиями.
+          </p>
+        </div>
+
+        <!-- Интерактивный чертёж «Дом-крепость» (без фотографий) -->
+        <div class="ch10-fortress" data-fortress-widget data-reveal>
+          <div class="ch10-fortress__head">
+            <div>
+              <span class="ch10-fortress__kicker">Интерактивный итог · Слой формальных мер и слой реальной жизни</span>
+              <h3 class="ch10-fortress__title">Когда защита превращается в возможность жить без страха</h3>
+            </div>
+            <button
+              type="button"
+              class="ch10-fortress__preset-btn"
+              data-fortress-toggle-all
+              aria-pressed="false"
+            >
+              Собрать полную опору
+            </button>
+          </div>
+
+          <div class="ch10-fortress__grid">
+            <div class="ch10-blueprint" aria-hidden="true">
+              <svg class="ch10-blueprint__svg" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 240 H340 M20 190 H340 M20 140 H340 M20 90 H340 M20 40 H340" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 5"/>
+                <path d="M60 20 V260 M140 20 V260 M220 20 V260 M300 20 V260" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 5"/>
+
+                <path
+                  class="ch10-blueprint__base"
+                  d="M70 130 L180 45 L290 130 V240 H70 V130 Z"
+                  stroke="currentColor"
+                  stroke-opacity="0.32"
+                  stroke-width="1.5"
+                  stroke-dasharray="6 6"
+                />
+
+                <!-- Слой 1: Жильё -->
+                <g class="ch10-blueprint__layer" data-bp-layer="housing">
+                  <rect x="64" y="226" width="232" height="16" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.12"/>
+                  <line x1="50" y1="242" x2="310" y2="242" stroke="currentColor" stroke-width="2"/>
+                </g>
+
+                <!-- Слой 2: Работа и доход -->
+                <g class="ch10-blueprint__layer" data-bp-layer="work">
+                  <line x1="72" y1="130" x2="72" y2="226" stroke="currentColor" stroke-width="2.5"/>
+                  <line x1="288" y1="130" x2="288" y2="226" stroke="currentColor" stroke-width="2.5"/>
+                  <rect x="100" y="156" width="44" height="70" stroke="currentColor" stroke-width="1.8"/>
+                </g>
+
+                <!-- Слой 3: Медицинская помощь -->
+                <g class="ch10-blueprint__layer" data-bp-layer="medical">
+                  <path d="M56 138 L180 42 L304 138" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
+                  <line x1="72" y1="130" x2="288" y2="130" stroke="currentColor" stroke-width="1.5"/>
+                </g>
+
+                <!-- Слой 4: Поддержка близких -->
+                <g class="ch10-blueprint__layer" data-bp-layer="support">
+                  <rect x="184" y="156" width="72" height="48" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.14"/>
+                  <line x1="220" y1="156" x2="220" y2="204" stroke="currentColor" stroke-width="1.5"/>
+                  <line x1="184" y1="180" x2="256" y2="180" stroke="currentColor" stroke-width="1.5"/>
+                </g>
+
+                <!-- Слой 5: Защита детей -->
+                <g class="ch10-blueprint__layer" data-bp-layer="children">
+                  <path d="M36 256 H324" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="180" cy="96" r="14" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.15"/>
+                  <path d="M40 128 L180 22 L320 128" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+                </g>
+              </svg>
+
+              <div class="ch10-blueprint__status">
+                <span class="ch10-blueprint__label">Состояние конструкции</span>
+                <strong class="ch10-blueprint__state" data-fortress-state>
+                  Только базовый контур (временная защита)
+                </strong>
+              </div>
+            </div>
+
+            <div class="ch10-fortress__controls">
+              <div class="ch10-base-measures">
+                <span class="ch10-base-measures__label">Базовый уровень · Работает на этапе кризиса</span>
+                <ul class="ch10-base-measures__list">
+                  <li><strong>Закон</strong> — запрещает агрессору приближаться</li>
+                  <li><strong>Суд</strong> — назначает наказание</li>
+                  <li><strong>Кризисный центр</strong> — даёт временное убежище</li>
+                </ul>
+              </div>
+
+              <div class="ch10-real-measures">
+                <span class="ch10-real-measures__label">
+                  Добавьте условия реальной жизни (нажмите на пункты):
+                </span>
+                <div class="ch10-chips" role="group" aria-label="Условия настоящей безопасности">
+                  <button type="button" class="ch10-chip" data-fortress-chip="housing" aria-pressed="false">
+                    <span class="ch10-chip__mark" aria-hidden="true">+</span>
+                    <span>Стабильное жильё</span>
+                  </button>
+                  <button type="button" class="ch10-chip" data-fortress-chip="work" aria-pressed="false">
+                    <span class="ch10-chip__mark" aria-hidden="true">+</span>
+                    <span>Работа и доход</span>
+                  </button>
+                  <button type="button" class="ch10-chip" data-fortress-chip="medical" aria-pressed="false">
+                    <span class="ch10-chip__mark" aria-hidden="true">+</span>
+                    <span>Медицинская помощь</span>
+                  </button>
+                  <button type="button" class="ch10-chip" data-fortress-chip="support" aria-pressed="false">
+                    <span class="ch10-chip__mark" aria-hidden="true">+</span>
+                    <span>Поддержка близких</span>
+                  </button>
+                  <button type="button" class="ch10-chip" data-fortress-chip="children" aria-pressed="false">
+                    <span class="ch10-chip__mark" aria-hidden="true">+</span>
+                    <span>Защита детей</span>
+                  </button>
+                </div>
+              </div>
+
+              <p class="ch10-fortress__caption" data-fortress-output aria-live="polite">
+                Пока включены только временные меры: после выхода из кризисного центра семья всё ещё может оставаться уязвимой. Выберите опоры выше, чтобы завершить контур безопасности.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter__narrow chapter__prose" data-reveal>
+          <p>
+            Закон может запретить агрессору приближаться к пострадавшему. Суд может назначить наказание. Кризисный центр может дать временное убежище. Но настоящая безопасность появляется тогда, когда за этими мерами следует реальная возможность жить без страха: иметь жильё, работу, медицинскую помощь, поддержку близких и защиту детей.
+          </p>
+        </div>
+
+        <!-- Финальная кода всего лонгрида -->
+        <div class="ch10-coda" data-reveal>
+          <div class="ch10-coda__line" aria-hidden="true"></div>
+          <blockquote class="ch10-coda__quote">
+            <p>
+              Дом становится крепостью только если человеку не приходится спасаться из него, а после спасения — годами искать место, где можно наконец жить спокойно.
+            </p>
+          </blockquote>
+          <div class="ch10-coda__actions">
+            <a href="#chapter-9" class="ch10-coda__btn ch10-coda__btn--primary">Контакты помощи</a>
+            <button type="button" class="ch10-coda__btn" data-toc-open>Открыть содержание</button>
+            <a href="#top" class="ch10-coda__btn">В начало материала ↑</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ПОДВАЛ ЛОНГРИДА ==================== -->
+  <footer class="site-footer" aria-label="Сведения о материале и источниках">
+    <div class="site-footer__container">
+      <div class="site-footer__brand">
+        <div class="site-footer__title">Мой дом — моя крепость</div>
+        <p class="site-footer__desc">
+          Документальный лонгрид о последствиях домашнего насилия, работе законов и о том, какая поддержка нужна пострадавшим после обращения за помощью.
+        </p>
+      </div>
+
+      <div class="site-footer__sources">
+        <div class="site-footer__label">Источники и упоминаемые организации</div>
+        <p class="site-footer__list">
+          Youth.kz · Qaz365 · «Мінбер» · Metro · Всемирная организация здравоохранения (ВОЗ) · портал gov.kz · Министерство труда и социальной защиты населения РК · Судебный департамент при Верховном суде РФ · исследование «Алгоритм света» (Консорциум женских НПО) · Минтруд РФ.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Единый скрипт интерактивности и анимаций -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>
